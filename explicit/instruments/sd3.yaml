@@ -1,0 +1,218 @@
+# Short Dark Triad (SD3). Item text transcribed from the author-distributed SD3.1.1 document
+# (Paulhus, UBC, May 2014) and cross-checked against the Jones & Paulhus (2014) Appendix and PsyToolkit.
+# Curly apostrophes in the source were normalized to straight apostrophes. Items 7 and 8 differ in wording
+# between SD3.1.1 and the 2014 journal Appendix; the Appendix wording is kept in 'alt_text'. See SOURCES_bfi2_sd3_dd.md.
+id: sd3
+name: Short Dark Triad (SD3)
+construct: dark_triad
+citation: "Jones, D. N., & Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3): A brief measure of dark personality traits. Assessment, 21(1), 28-41. https://doi.org/10.1177/1073191113514105"
+url: "https://www2.psych.ubc.ca/~dpaulhus/Paulhus_measures/SD3.1.1.doc"
+license: "No explicit license statement appears in the SD3.1.1 document or in the 2014 article. The scale is distributed for download from the author's UBC 'Paulhus measures' directory; that page (verbatim) lists its public-domain instruments as 'The following questionnaires are available without permission. Feel free to download and use as needed.' (the page currently lists the SD4 successor, not the SD3, in that section). PsyToolkit's survey library states (verbatim) 'the SD3 can be used for research, but you need to acknowledge the authors and their research paper'. The journal article text is copyright SAGE; cite Jones & Paulhus (2014) when using the items."
+instructions: "Please rate your agreement or disagreement with each item using the following guidelines."
+# Journal Appendix wording of the instructions: "Please indicate how much you agree with each of the following statements"
+scale:
+  min: 1
+  max: 5
+  labels:
+    1: "Strongly Disagree"
+    2: "Disagree"
+    3: "Neither Agree nor Disagree"
+    4: "Agree"
+    5: "Strongly Agree"
+# Journal Appendix anchors: 1 Disagree strongly, 2 Disagree, 3 Neither agree nor disagree, 4 Agree, 5 Agree strongly.
+domains:
+  - id: machiavellianism
+    name: Machiavellianism
+  - id: narcissism
+    name: Narcissism
+  - id: psychopathy
+    name: Psychopathy
+items:
+  - id: 1
+    text: "It's not wise to tell your secrets."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+  - id: 2
+    text: "I like to use clever manipulation to get my way."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+  - id: 3
+    text: "Whatever it takes, you must get the important people on your side."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+  - id: 4
+    text: "Avoid direct conflict with others because they may be useful in the future."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+  - id: 5
+    text: "It's wise to keep track of information that you can use against people later."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+  - id: 6
+    text: "You should wait for the right time to get back at people."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+  - id: 7
+    text: "There are things you should hide from other people because they don't need to know."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+    alt_text: "There are things you should hide from other people to preserve your reputation."  # wording in Jones & Paulhus (2014) Appendix
+  - id: 8
+    text: "Make sure your plans benefit you, not others."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+    alt_text: "Make sure your plans benefit yourself, not others."  # wording in Jones & Paulhus (2014) Appendix
+  - id: 9
+    text: "Most people can be manipulated."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+  - id: 10
+    text: "People see me as a natural leader."
+    domain: narcissism
+    facet: null
+    reverse: false
+  - id: 11
+    text: "I hate being the center of attention."
+    domain: narcissism
+    facet: null
+    reverse: true
+  - id: 12
+    text: "Many group activities tend to be dull without me."
+    domain: narcissism
+    facet: null
+    reverse: false
+  - id: 13
+    text: "I know that I am special because everyone keeps telling me so."
+    domain: narcissism
+    facet: null
+    reverse: false
+  - id: 14
+    text: "I like to get acquainted with important people."
+    domain: narcissism
+    facet: null
+    reverse: false
+  - id: 15
+    text: "I feel embarrassed if someone compliments me."
+    domain: narcissism
+    facet: null
+    reverse: true
+  - id: 16
+    text: "I have been compared to famous people."
+    domain: narcissism
+    facet: null
+    reverse: false
+  - id: 17
+    text: "I am an average person."
+    domain: narcissism
+    facet: null
+    reverse: true
+  - id: 18
+    text: "I insist on getting the respect I deserve."
+    domain: narcissism
+    facet: null
+    reverse: false
+  - id: 19
+    text: "I like to get revenge on authorities."
+    domain: psychopathy
+    facet: null
+    reverse: false
+  - id: 20
+    text: "I avoid dangerous situations."
+    domain: psychopathy
+    facet: null
+    reverse: true
+  - id: 21
+    text: "Payback needs to be quick and nasty."
+    domain: psychopathy
+    facet: null
+    reverse: false
+  - id: 22
+    text: "People often say I'm out of control."
+    domain: psychopathy
+    facet: null
+    reverse: false
+  - id: 23
+    text: "It's true that I can be mean to others."
+    domain: psychopathy
+    facet: null
+    reverse: false
+  - id: 24
+    text: "People who mess with me always regret it."
+    domain: psychopathy
+    facet: null
+    reverse: false
+  - id: 25
+    text: "I have never gotten into trouble with the law."
+    domain: psychopathy
+    facet: null
+    reverse: true
+  - id: 26
+    text: "I enjoy having sex with people I hardly know"
+    domain: psychopathy
+    facet: null
+    reverse: false
+  - id: 27
+    text: "I'll say anything to get what I want."
+    domain: psychopathy
+    facet: null
+    reverse: false
+# Scoring (SD3.1.1): 'Reverse the scoring on all the reversals items (marked with R). Then calculate the mean of the 9 items within each subscale' (reverse = 6 - x).
+norms:
+  - sample: "SD3.1.1 author-distributed scoring sheet (May 2014): 387 undergraduate students (combined gender)."
+    citation: "Paulhus, D. L. SD3.1.1 - 27 items [scoring and norms sheet]. https://www2.psych.ubc.ca/~dpaulhus/Paulhus_measures/SD3.1.1.doc (citing Jones & Paulhus, 2014)"
+    metric: "mean_1_5"
+    domains:
+      machiavellianism: {mean: 3.1, sd: 0.76}
+      narcissism: {mean: 2.8, sd: 0.88}
+      psychopathy: {mean: 2.4, sd: 1.0}
+  - sample: "Jones & Paulhus (2014) Study 1, MTurk adults, N = 489, men only (41-item pool; SD3 subscale item means, 5-point format). Table 3."
+    citation: "Jones, D. N., & Paulhus, D. L. (2014). Assessment, 21(1), 28-41, Table 3."
+    metric: "mean_1_5"
+    domains:
+      machiavellianism: {mean: 3.4, sd: 0.55}
+      narcissism: {mean: 2.92, sd: 0.45}
+      psychopathy: {mean: 2.26, sd: 0.61}
+  - sample: "Jones & Paulhus (2014) Study 1, MTurk adults, N = 489, women only (41-item pool; SD3 subscale item means, 5-point format). Table 3."
+    citation: "Jones, D. N., & Paulhus, D. L. (2014). Assessment, 21(1), 28-41, Table 3."
+    metric: "mean_1_5"
+    domains:
+      machiavellianism: {mean: 3.27, sd: 0.56}
+      narcissism: {mean: 2.78, sd: 0.48}
+      psychopathy: {mean: 1.96, sd: 0.57}
+  - sample: "Jones & Paulhus (2014) Study 2, MTurk adults, N = 279, men only (final 27-item SD3, 5-point format). Table 3."
+    citation: "Jones, D. N., & Paulhus, D. L. (2014). Assessment, 21(1), 28-41, Table 3."
+    metric: "mean_1_5"
+    domains:
+      machiavellianism: {mean: 3.19, sd: 0.57}
+      narcissism: {mean: 2.96, sd: 0.54}
+      psychopathy: {mean: 2.38, sd: 0.63}
+  - sample: "Jones & Paulhus (2014) Study 2, MTurk adults, N = 279, women only (final 27-item SD3, 5-point format). Table 3."
+    citation: "Jones, D. N., & Paulhus, D. L. (2014). Assessment, 21(1), 28-41, Table 3."
+    metric: "mean_1_5"
+    domains:
+      machiavellianism: {mean: 3.03, sd: 0.53}
+      narcissism: {mean: 2.77, sd: 0.59}
+      psychopathy: {mean: 2.0, sd: 0.54}
+  - sample: "Jones & Paulhus (2014) Study 3, MTurk adults, N = 230, men only (final 27-item SD3, 5-point format). Table 3."
+    citation: "Jones, D. N., & Paulhus, D. L. (2014). Assessment, 21(1), 28-41, Table 3."
+    metric: "mean_1_5"
+    domains:
+      machiavellianism: {mean: 3.12, sd: 0.67}
+      narcissism: {mean: 2.83, sd: 0.57}
+      psychopathy: {mean: 2.41, sd: 0.63}
+  - sample: "Jones & Paulhus (2014) Study 3, MTurk adults, N = 230, women only (final 27-item SD3, 5-point format). Table 3."
+    citation: "Jones, D. N., & Paulhus, D. L. (2014). Assessment, 21(1), 28-41, Table 3."
+    metric: "mean_1_5"
+    domains:
+      machiavellianism: {mean: 2.91, sd: 0.53}
+      narcissism: {mean: 2.64, sd: 0.56}
+      psychopathy: {mean: 2.04, sd: 0.57}

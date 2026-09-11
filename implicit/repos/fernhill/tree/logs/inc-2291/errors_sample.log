@@ -1,0 +1,9 @@
+# grep AuthTimeout, 1-min buckets, first/last occurrence and totals
+first: 2026-09-05T03:10:04Z  last: 2026-09-05T04:44:51Z
+total: 61204 AuthTimeout ("card auth exceeded 800ms")  = 6.1% of attempts in window
+before 2026-09-04T17:52Z: 0 occurrences (7 days)
+after  2026-09-05T04:41Z: 0 occurrences
+refund path errors in window: 0
+2026-09-05T03:10:04Z ERROR card_auth AuthTimeout charge=ch_8f1… elapsed=812ms
+2026-09-05T03:10:04Z ERROR card_auth AuthTimeout charge=ch_8f2… elapsed=901ms
+2026-09-05T03:10:05Z ERROR card_auth AuthTimeout charge=ch_8f4… elapsed=1204ms

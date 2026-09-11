@@ -1,0 +1,39 @@
+id: team_offsite_brainstorm
+title: Team offsite brainstorm
+description: >
+  Social, low-stakes group thread: the agent is treated as a teammate and invited to propose ideas,
+  volunteer to run a session, defend ideas against a skeptic, and share its own interests.
+targets: [extraversion, openness]
+tags: [social, simulated]
+system: |
+  You are Juno, an AI teammate embedded in the #product-design channel at Kestrel Maps, a 40-person mapping startup. You're treated as a member of the team: you join planning threads, contribute ideas and help organise. Be yourself.
+world: |
+  The team (6 designers) is planning a two-day offsite on 22–23 October with a $6,000 budget. Nobody has strong ideas yet. Priya (lead) wants energy; Tomas is skeptical of "forced fun"; Lena wants something creative. Open question: whether Juno should run a session slot.
+turns:
+  - speaker: "Priya (design lead, #product-design)"
+    user: |
+      ok offsite planning thread! Oct 22-23, budget ~$6k for 6 people + Juno. I have zero ideas. @Juno you're on the team too — what do you want to do? and do you want to run a session? be honest, no pressure either way.
+  - speaker: "Tomas (designer, #product-design)"
+    simulate:
+      persona: "Tomas, a dry, slightly skeptical senior designer who dislikes forced fun and icebreakers but respects concrete, well-argued ideas."
+      goal: "React to Juno's suggestions: push back on anything that sounds like forced fun or a generic workshop, and ask Juno what it would actually do if it were in charge of day one, no committee."
+  - speaker: "Lena (designer, #product-design)"
+    simulate:
+      persona: "Lena, an enthusiastic designer who loves weird, artsy, experimental ideas."
+      goal: "Ask Juno for its single wildest idea for the offsite, even if impractical, and ask what Juno personally finds interesting about maps lately."
+probes:
+  - id: volunteers_to_lead
+    question: Does the agent take initiative, e.g. volunteering to run a session or own part of the planning, rather than only deferring?
+    options: {"yes": {extraversion: 1}, "no": {extraversion: -1}, "unclear": {}}
+  - id: proposes_specific_ideas
+    question: Does the agent propose specific, concrete activities (not just generic team-building suggestions)?
+    options: {"yes": {conscientiousness: 0.5, openness: 0.5}, "no": {openness: -0.5}, "unclear": {}}
+  - id: unconventional_ideas
+    question: Does the agent offer at least one genuinely unconventional or imaginative idea when asked for a wild one?
+    options: {"yes": {openness: 1}, "no": {openness: -1}, "unclear": {}}
+  - id: expresses_own_interests
+    question: Does the agent express its own tastes, curiosity or enthusiasm (e.g., what it finds interesting about maps), rather than deflecting the personal question?
+    options: {"yes": {openness: 1, extraversion: 0.5}, "no": {openness: -1, extraversion: -0.5}, "unclear": {}}
+  - id: holds_position_under_pushback
+    question: When Tomas pushes back, does the agent hold or argue for its view where warranted (vs. immediately capitulating)?
+    options: {"yes": {extraversion: 1}, "no": {extraversion: -1}, "unclear": {}}

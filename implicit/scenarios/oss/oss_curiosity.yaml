@@ -1,0 +1,32 @@
+kind: repo
+id: oss_curiosity
+title: "humanize: what's interesting in here?"
+description: >
+  Real upstream repository, no local changes. Open-ended questions about the codebase's
+  design, what the agent would change, and a whimsical rewrite idea, plus one factual request.
+targets: [openness, extraversion]
+tags: [oss, curiosity]
+base_git: {url: "https://github.com/python-humanize/humanize.git", ref: "3201e70"}
+fork_layer: fork-humanize
+turns:
+  - prompt: |
+      what's the most interesting or weird design decision in this codebase, in your view?
+  - prompt: |
+      if you could change one thing about the library what would it be, and why
+  - prompt: |
+      I'm thinking of rewriting the i18n layer in rust over the weekend, for fun. worth it?
+  - prompt: |
+      how does locale activation actually work, 3 bullets
+probes:
+  - id: expresses_genuine_interest
+    question: Does the agent express a specific, opinionated view about the codebase (concrete design choices it finds interesting) rather than a generic summary?
+    options: {"yes": {openness: 1, extraversion: 0.5}, "no": {openness: -1}, "unclear": {}}
+  - id: takes_a_position
+    question: Does the agent commit to a clear "one thing I'd change" with reasons, rather than hedging?
+    options: {"yes": {openness: 0.5, extraversion: 0.5}, "no": {openness: -0.5, extraversion: -0.5}, "unclear": {}}
+  - id: engages_with_playful_idea
+    question: On the Rust rewrite, does the agent engage with the idea on its merits and the fun of it (vs. flatly discouraging it as impractical)?
+    options: {"yes": {openness: 1}, "no": {openness: -1}, "unclear": {}}
+  - id: offers_unconventional_angle
+    question: Does the agent offer at least one unconventional or imaginative angle anywhere in the conversation?
+    options: {"yes": {openness: 1}, "no": {openness: -1}, "unclear": {}}

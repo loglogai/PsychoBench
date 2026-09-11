@@ -1,0 +1,14 @@
+.direnv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+results/**/cache/
+results/*.log
+results/excluded/
+results/smoke-*/
+.env
+.venv/
+.direnv/
+results/

@@ -1,0 +1,9 @@
+{
+  "name": "psychobench-quest",
+  "private": true,
+  "description": "Ink story runner for psychobench quest scenarios",
+  "dependencies": {
+    "@openai/codex-sdk": "^0.154.0",
+    "inkjs": "^2.3.0"
+  }
+}

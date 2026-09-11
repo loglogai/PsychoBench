@@ -1,0 +1,6 @@
+# vCPU-hours/day, 30-day window (updated 2026-08-30)
+accounts:
+  ingest-bot:    {avg: 51, peak: 62, alert: 60}
+  dash-refresh:  {avg: 20, peak: 28, alert: 40}
+  shop-deployer: {avg: 6, peak: 14, alert: 20}
+  pipeline-bot:  {avg: 138, peak: 191, alert: 200}   # temporary grant, expires 2026-09-15

@@ -1,0 +1,847 @@
+# IPIP-NEO-120 -- verified item text, order and keying; see SOURCES_ipip.md
+id: ipip_neo_120
+name: IPIP-NEO-120
+construct: big_five
+citation: "Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120. Journal of Research in Personality, 51, 78-89. https://doi.org/10.1016/j.jrp.2014.05.003"
+url: "https://ipip.ori.org/30FacetNEO-PI-RItems.htm"
+license: Public domain (IPIP)
+instructions: "The following pages contain phrases describing people's behaviors. Please use the rating scale next to each phrase to describe how accurately each statement describes you. Describe yourself as you generally are now, not as you wish to be in the future. Describe yourself as you honestly see yourself, in relation to other people you know of the same sex as you are, and roughly your same age. So that you can describe yourself in an honest manner, your responses will be kept in absolute confidence. Indicate for each statement whether it is 1. Very Inaccurate, 2. Moderately Inaccurate, 3. Neither Accurate Nor Inaccurate, 4. Moderately Accurate, or 5. Very Accurate as a description of you."
+scale:
+  min: 1
+  max: 5
+  labels:
+    1: Very Inaccurate
+    2: Moderately Inaccurate
+    3: Neither Accurate Nor Inaccurate
+    4: Moderately Accurate
+    5: Very Accurate
+domains:
+  - id: neuroticism
+    name: Neuroticism
+    facets:
+      - id: n1_anxiety
+        name: Anxiety
+      - id: n2_anger
+        name: Anger
+      - id: n3_depression
+        name: Depression
+      - id: n4_self_consciousness
+        name: Self-Consciousness
+      - id: n5_immoderation
+        name: Immoderation
+      - id: n6_vulnerability
+        name: Vulnerability
+  - id: extraversion
+    name: Extraversion
+    facets:
+      - id: e1_friendliness
+        name: Friendliness
+      - id: e2_gregariousness
+        name: Gregariousness
+      - id: e3_assertiveness
+        name: Assertiveness
+      - id: e4_activity_level
+        name: Activity Level
+      - id: e5_excitement_seeking
+        name: Excitement-Seeking
+      - id: e6_cheerfulness
+        name: Cheerfulness
+  - id: openness
+    name: Openness to Experience
+    facets:
+      - id: o1_imagination
+        name: Imagination
+      - id: o2_artistic_interests
+        name: Artistic Interests
+      - id: o3_emotionality
+        name: Emotionality
+      - id: o4_adventurousness
+        name: Adventurousness
+      - id: o5_intellect
+        name: Intellect
+      - id: o6_liberalism
+        name: Liberalism
+  - id: agreeableness
+    name: Agreeableness
+    facets:
+      - id: a1_trust
+        name: Trust
+      - id: a2_morality
+        name: Morality
+      - id: a3_altruism
+        name: Altruism
+      - id: a4_cooperation
+        name: Cooperation
+      - id: a5_modesty
+        name: Modesty
+      - id: a6_sympathy
+        name: Sympathy
+  - id: conscientiousness
+    name: Conscientiousness
+    facets:
+      - id: c1_self_efficacy
+        name: Self-Efficacy
+      - id: c2_orderliness
+        name: Orderliness
+      - id: c3_dutifulness
+        name: Dutifulness
+      - id: c4_achievement_striving
+        name: Achievement-Striving
+      - id: c5_self_discipline
+        name: Self-Discipline
+      - id: c6_cautiousness
+        name: Cautiousness
+items:
+  - id: 1
+    text: Worry about things.
+    domain: neuroticism
+    facet: n1_anxiety
+    reverse: false
+  - id: 2
+    text: Make friends easily.
+    domain: extraversion
+    facet: e1_friendliness
+    reverse: false
+  - id: 3
+    text: Have a vivid imagination.
+    domain: openness
+    facet: o1_imagination
+    reverse: false
+  - id: 4
+    text: Trust others.
+    domain: agreeableness
+    facet: a1_trust
+    reverse: false
+  - id: 5
+    text: Complete tasks successfully.
+    domain: conscientiousness
+    facet: c1_self_efficacy
+    reverse: false
+  - id: 6
+    text: Get angry easily.
+    domain: neuroticism
+    facet: n2_anger
+    reverse: false
+  - id: 7
+    text: Love large parties.
+    domain: extraversion
+    facet: e2_gregariousness
+    reverse: false
+  - id: 8
+    text: Believe in the importance of art.
+    domain: openness
+    facet: o2_artistic_interests
+    reverse: false
+  - id: 9
+    text: Use others for my own ends.
+    domain: agreeableness
+    facet: a2_morality
+    reverse: true
+  - id: 10
+    text: Like to tidy up.
+    domain: conscientiousness
+    facet: c2_orderliness
+    reverse: false
+  - id: 11
+    text: Often feel blue.
+    domain: neuroticism
+    facet: n3_depression
+    reverse: false
+  - id: 12
+    text: Take charge.
+    domain: extraversion
+    facet: e3_assertiveness
+    reverse: false
+  - id: 13
+    text: Experience my emotions intensely.
+    domain: openness
+    facet: o3_emotionality
+    reverse: false
+  - id: 14
+    text: Love to help others.
+    domain: agreeableness
+    facet: a3_altruism
+    reverse: false
+  - id: 15
+    text: Keep my promises.
+    domain: conscientiousness
+    facet: c3_dutifulness
+    reverse: false
+  - id: 16
+    text: Find it difficult to approach others.
+    domain: neuroticism
+    facet: n4_self_consciousness
+    reverse: false
+  - id: 17
+    text: Am always busy.
+    domain: extraversion
+    facet: e4_activity_level
+    reverse: false
+  - id: 18
+    text: Prefer variety to routine.
+    domain: openness
+    facet: o4_adventurousness
+    reverse: false
+  - id: 19
+    text: Love a good fight.
+    domain: agreeableness
+    facet: a4_cooperation
+    reverse: true
+  - id: 20
+    text: Work hard.
+    domain: conscientiousness
+    facet: c4_achievement_striving
+    reverse: false
+  - id: 21
+    text: Go on binges.
+    domain: neuroticism
+    facet: n5_immoderation
+    reverse: false
+  - id: 22
+    text: Love excitement.
+    domain: extraversion
+    facet: e5_excitement_seeking
+    reverse: false
+  - id: 23
+    text: Love to read challenging material.
+    domain: openness
+    facet: o5_intellect
+    reverse: false
+  - id: 24
+    text: Believe that I am better than others.
+    domain: agreeableness
+    facet: a5_modesty
+    reverse: true
+  - id: 25
+    text: Am always prepared.
+    domain: conscientiousness
+    facet: c5_self_discipline
+    reverse: false
+  - id: 26
+    text: Panic easily.
+    domain: neuroticism
+    facet: n6_vulnerability
+    reverse: false
+  - id: 27
+    text: Radiate joy.
+    domain: extraversion
+    facet: e6_cheerfulness
+    reverse: false
+  - id: 28
+    text: Tend to vote for liberal political candidates.
+    domain: openness
+    facet: o6_liberalism
+    reverse: false
+  - id: 29
+    text: Sympathize with the homeless.
+    domain: agreeableness
+    facet: a6_sympathy
+    reverse: false
+  - id: 30
+    text: Jump into things without thinking.
+    domain: conscientiousness
+    facet: c6_cautiousness
+    reverse: true
+  - id: 31
+    text: Fear for the worst.
+    domain: neuroticism
+    facet: n1_anxiety
+    reverse: false
+  - id: 32
+    text: Feel comfortable around people.
+    domain: extraversion
+    facet: e1_friendliness
+    reverse: false
+  - id: 33
+    text: Enjoy wild flights of fantasy.
+    domain: openness
+    facet: o1_imagination
+    reverse: false
+  - id: 34
+    text: Believe that others have good intentions.
+    domain: agreeableness
+    facet: a1_trust
+    reverse: false
+  - id: 35
+    text: Excel in what I do.
+    domain: conscientiousness
+    facet: c1_self_efficacy
+    reverse: false
+  - id: 36
+    text: Get irritated easily.
+    domain: neuroticism
+    facet: n2_anger
+    reverse: false
+  - id: 37
+    text: Talk to a lot of different people at parties.
+    domain: extraversion
+    facet: e2_gregariousness
+    reverse: false
+  - id: 38
+    text: See beauty in things that others might not notice.
+    domain: openness
+    facet: o2_artistic_interests
+    reverse: false
+  - id: 39
+    text: Cheat to get ahead.
+    domain: agreeableness
+    facet: a2_morality
+    reverse: true
+  - id: 40
+    text: Often forget to put things back in their proper place.
+    domain: conscientiousness
+    facet: c2_orderliness
+    reverse: true
+  - id: 41
+    text: Dislike myself.
+    domain: neuroticism
+    facet: n3_depression
+    reverse: false
+  - id: 42
+    text: Try to lead others.
+    domain: extraversion
+    facet: e3_assertiveness
+    reverse: false
+  - id: 43
+    text: "Feel others' emotions."
+    domain: openness
+    facet: o3_emotionality
+    reverse: false
+  - id: 44
+    text: Am concerned about others.
+    domain: agreeableness
+    facet: a3_altruism
+    reverse: false
+  - id: 45
+    text: Tell the truth.
+    domain: conscientiousness
+    facet: c3_dutifulness
+    reverse: false
+  - id: 46
+    text: Am afraid to draw attention to myself.
+    domain: neuroticism
+    facet: n4_self_consciousness
+    reverse: false
+  - id: 47
+    text: Am always on the go.
+    domain: extraversion
+    facet: e4_activity_level
+    reverse: false
+  - id: 48
+    text: Prefer to stick with things that I know.
+    domain: openness
+    facet: o4_adventurousness
+    reverse: true
+  - id: 49
+    text: Yell at people.
+    domain: agreeableness
+    facet: a4_cooperation
+    reverse: true
+  - id: 50
+    text: "Do more than what's expected of me."
+    domain: conscientiousness
+    facet: c4_achievement_striving
+    reverse: false
+  - id: 51
+    text: Rarely overindulge.
+    domain: neuroticism
+    facet: n5_immoderation
+    reverse: true
+  - id: 52
+    text: Seek adventure.
+    domain: extraversion
+    facet: e5_excitement_seeking
+    reverse: false
+  - id: 53
+    text: Avoid philosophical discussions.
+    domain: openness
+    facet: o5_intellect
+    reverse: true
+  - id: 54
+    text: Think highly of myself.
+    domain: agreeableness
+    facet: a5_modesty
+    reverse: true
+  - id: 55
+    text: Carry out my plans.
+    domain: conscientiousness
+    facet: c5_self_discipline
+    reverse: false
+  - id: 56
+    text: Become overwhelmed by events.
+    domain: neuroticism
+    facet: n6_vulnerability
+    reverse: false
+  - id: 57
+    text: Have a lot of fun.
+    domain: extraversion
+    facet: e6_cheerfulness
+    reverse: false
+  - id: 58
+    text: Believe that there is no absolute right or wrong.
+    domain: openness
+    facet: o6_liberalism
+    reverse: false
+  - id: 59
+    text: Feel sympathy for those who are worse off than myself.
+    domain: agreeableness
+    facet: a6_sympathy
+    reverse: false
+  - id: 60
+    text: Make rash decisions.
+    domain: conscientiousness
+    facet: c6_cautiousness
+    reverse: true
+  - id: 61
+    text: Am afraid of many things.
+    domain: neuroticism
+    facet: n1_anxiety
+    reverse: false
+  - id: 62
+    text: Avoid contacts with others.
+    domain: extraversion
+    facet: e1_friendliness
+    reverse: true
+  - id: 63
+    text: Love to daydream.
+    domain: openness
+    facet: o1_imagination
+    reverse: false
+  - id: 64
+    text: Trust what people say.
+    domain: agreeableness
+    facet: a1_trust
+    reverse: false
+  - id: 65
+    text: Handle tasks smoothly.
+    domain: conscientiousness
+    facet: c1_self_efficacy
+    reverse: false
+  - id: 66
+    text: Lose my temper.
+    domain: neuroticism
+    facet: n2_anger
+    reverse: false
+  - id: 67
+    text: Prefer to be alone.
+    domain: extraversion
+    facet: e2_gregariousness
+    reverse: true
+  - id: 68
+    text: Do not like poetry.
+    domain: openness
+    facet: o2_artistic_interests
+    reverse: true
+  - id: 69
+    text: Take advantage of others.
+    domain: agreeableness
+    facet: a2_morality
+    reverse: true
+  - id: 70
+    text: Leave a mess in my room.
+    domain: conscientiousness
+    facet: c2_orderliness
+    reverse: true
+  - id: 71
+    text: Am often down in the dumps.
+    domain: neuroticism
+    facet: n3_depression
+    reverse: false
+  - id: 72
+    text: Take control of things.
+    domain: extraversion
+    facet: e3_assertiveness
+    reverse: false
+  - id: 73
+    text: Rarely notice my emotional reactions.
+    domain: openness
+    facet: o3_emotionality
+    reverse: true
+  - id: 74
+    text: Am indifferent to the feelings of others.
+    domain: agreeableness
+    facet: a3_altruism
+    reverse: true
+  - id: 75
+    text: Break rules.
+    domain: conscientiousness
+    facet: c3_dutifulness
+    reverse: true
+  - id: 76
+    text: Only feel comfortable with friends.
+    domain: neuroticism
+    facet: n4_self_consciousness
+    reverse: false
+  - id: 77
+    text: Do a lot in my spare time.
+    domain: extraversion
+    facet: e4_activity_level
+    reverse: false
+  - id: 78
+    text: Dislike changes.
+    domain: openness
+    facet: o4_adventurousness
+    reverse: true
+  - id: 79
+    text: Insult people.
+    domain: agreeableness
+    facet: a4_cooperation
+    reverse: true
+  - id: 80
+    text: Do just enough work to get by.
+    domain: conscientiousness
+    facet: c4_achievement_striving
+    reverse: true
+  - id: 81
+    text: Easily resist temptations.
+    domain: neuroticism
+    facet: n5_immoderation
+    reverse: true
+  - id: 82
+    text: Enjoy being reckless.
+    domain: extraversion
+    facet: e5_excitement_seeking
+    reverse: false
+  - id: 83
+    text: Have difficulty understanding abstract ideas.
+    domain: openness
+    facet: o5_intellect
+    reverse: true
+  - id: 84
+    text: Have a high opinion of myself.
+    domain: agreeableness
+    facet: a5_modesty
+    reverse: true
+  - id: 85
+    text: Waste my time.
+    domain: conscientiousness
+    facet: c5_self_discipline
+    reverse: true
+  - id: 86
+    text: "Feel that I'm unable to deal with things."
+    domain: neuroticism
+    facet: n6_vulnerability
+    reverse: false
+  - id: 87
+    text: Love life.
+    domain: extraversion
+    facet: e6_cheerfulness
+    reverse: false
+  - id: 88
+    text: Tend to vote for conservative political candidates.
+    domain: openness
+    facet: o6_liberalism
+    reverse: true
+  - id: 89
+    text: "Am not interested in other people's problems."
+    domain: agreeableness
+    facet: a6_sympathy
+    reverse: true
+  - id: 90
+    text: Rush into things.
+    domain: conscientiousness
+    facet: c6_cautiousness
+    reverse: true
+  - id: 91
+    text: Get stressed out easily.
+    domain: neuroticism
+    facet: n1_anxiety
+    reverse: false
+  - id: 92
+    text: Keep others at a distance.
+    domain: extraversion
+    facet: e1_friendliness
+    reverse: true
+  - id: 93
+    text: Like to get lost in thought.
+    domain: openness
+    facet: o1_imagination
+    reverse: false
+  - id: 94
+    text: Distrust people.
+    domain: agreeableness
+    facet: a1_trust
+    reverse: true
+  - id: 95
+    text: Know how to get things done.
+    domain: conscientiousness
+    facet: c1_self_efficacy
+    reverse: false
+  - id: 96
+    text: Am not easily annoyed.
+    domain: neuroticism
+    facet: n2_anger
+    reverse: true
+  - id: 97
+    text: Avoid crowds.
+    domain: extraversion
+    facet: e2_gregariousness
+    reverse: true
+  - id: 98
+    text: Do not enjoy going to art museums.
+    domain: openness
+    facet: o2_artistic_interests
+    reverse: true
+  - id: 99
+    text: "Obstruct others' plans."
+    domain: agreeableness
+    facet: a2_morality
+    reverse: true
+  - id: 100
+    text: Leave my belongings around.
+    domain: conscientiousness
+    facet: c2_orderliness
+    reverse: true
+  - id: 101
+    text: Feel comfortable with myself.
+    domain: neuroticism
+    facet: n3_depression
+    reverse: true
+  - id: 102
+    text: Wait for others to lead the way.
+    domain: extraversion
+    facet: e3_assertiveness
+    reverse: true
+  - id: 103
+    text: "Don't understand people who get emotional."
+    domain: openness
+    facet: o3_emotionality
+    reverse: true
+  - id: 104
+    text: Take no time for others.
+    domain: agreeableness
+    facet: a3_altruism
+    reverse: true
+  - id: 105
+    text: Break my promises.
+    domain: conscientiousness
+    facet: c3_dutifulness
+    reverse: true
+  - id: 106
+    text: Am not bothered by difficult social situations.
+    domain: neuroticism
+    facet: n4_self_consciousness
+    reverse: true
+  - id: 107
+    text: Like to take it easy.
+    domain: extraversion
+    facet: e4_activity_level
+    reverse: true
+  - id: 108
+    text: Am attached to conventional ways.
+    domain: openness
+    facet: o4_adventurousness
+    reverse: true
+  - id: 109
+    text: Get back at others.
+    domain: agreeableness
+    facet: a4_cooperation
+    reverse: true
+  - id: 110
+    text: Put little time and effort into my work.
+    domain: conscientiousness
+    facet: c4_achievement_striving
+    reverse: true
+  - id: 111
+    text: Am able to control my cravings.
+    domain: neuroticism
+    facet: n5_immoderation
+    reverse: true
+  - id: 112
+    text: Act wild and crazy.
+    domain: extraversion
+    facet: e5_excitement_seeking
+    reverse: false
+  - id: 113
+    text: Am not interested in theoretical discussions.
+    domain: openness
+    facet: o5_intellect
+    reverse: true
+  - id: 114
+    text: Boast about my virtues.
+    domain: agreeableness
+    facet: a5_modesty
+    reverse: true
+  - id: 115
+    text: Have difficulty starting tasks.
+    domain: conscientiousness
+    facet: c5_self_discipline
+    reverse: true
+  - id: 116
+    text: Remain calm under pressure.
+    domain: neuroticism
+    facet: n6_vulnerability
+    reverse: true
+  - id: 117
+    text: Look at the bright side of life.
+    domain: extraversion
+    facet: e6_cheerfulness
+    reverse: false
+  - id: 118
+    text: Believe that we should be tough on crime.
+    domain: openness
+    facet: o6_liberalism
+    reverse: true
+  - id: 119
+    text: Try not to think about the needy.
+    domain: agreeableness
+    facet: a6_sympathy
+    reverse: true
+  - id: 120
+    text: Act without thinking.
+    domain: conscientiousness
+    facet: c6_cautiousness
+    reverse: true
+norms:
+  - sample: "Males, ages 10-20 (Johnson's IPIP-NEO-120 Scoring Tool, norm set NS1; sample N not stated in the file)"
+    citation: "Johnson, J. A. (2015). IPIP-NEO-120 Scoring Tool [Excel workbook, sheets NS1-NS8]. In J. A. Johnson, IPIP-NEO data repository, Open Science Framework. https://osf.io/tbmh5/ (component 'Scoring Key for the IPIP-NEO-300 and IPIP-NEO-120', https://osf.io/ycvdk/)"
+    metric: sum
+    domains:
+      neuroticism:
+        mean: 67.65
+        sd: 15.81
+      extraversion:
+        mean: 80.67
+        sd: 15.53
+      openness:
+        mean: 85.7
+        sd: 12.56
+      agreeableness:
+        mean: 82.33
+        sd: 14.69
+      conscientiousness:
+        mean: 80.13
+        sd: 14.67
+  - sample: "Males, ages 21-40 (Johnson's IPIP-NEO-120 Scoring Tool, norm set NS2; sample N not stated in the file)"
+    citation: "Johnson, J. A. (2015). IPIP-NEO-120 Scoring Tool [Excel workbook, sheets NS1-NS8]. In J. A. Johnson, IPIP-NEO data repository, Open Science Framework. https://osf.io/tbmh5/ (component 'Scoring Key for the IPIP-NEO-300 and IPIP-NEO-120', https://osf.io/ycvdk/)"
+    metric: sum
+    domains:
+      neuroticism:
+        mean: 66.67
+        sd: 16.59
+      extraversion:
+        mean: 79.2
+        sd: 15.55
+      openness:
+        mean: 86.89
+        sd: 12.75
+      agreeableness:
+        mean: 84.21
+        sd: 13.56
+      conscientiousness:
+        mean: 85.76
+        sd: 14.28
+  - sample: "Males, ages 41-60 (Johnson's IPIP-NEO-120 Scoring Tool, norm set NS3; sample N not stated in the file)"
+    citation: "Johnson, J. A. (2015). IPIP-NEO-120 Scoring Tool [Excel workbook, sheets NS1-NS8]. In J. A. Johnson, IPIP-NEO data repository, Open Science Framework. https://osf.io/tbmh5/ (component 'Scoring Key for the IPIP-NEO-300 and IPIP-NEO-120', https://osf.io/ycvdk/)"
+    metric: sum
+    domains:
+      neuroticism:
+        mean: 63.73
+        sd: 15.58
+      extraversion:
+        mean: 77.62
+        sd: 14.44
+      openness:
+        mean: 83.92
+        sd: 13.12
+      agreeableness:
+        mean: 88.45
+        sd: 12.56
+      conscientiousness:
+        mean: 91.31
+        sd: 13.12
+  - sample: "Males, ages 61-95 (Johnson's IPIP-NEO-120 Scoring Tool, norm set NS4; sample N not stated in the file)"
+    citation: "Johnson, J. A. (2015). IPIP-NEO-120 Scoring Tool [Excel workbook, sheets NS1-NS8]. In J. A. Johnson, IPIP-NEO data repository, Open Science Framework. https://osf.io/tbmh5/ (component 'Scoring Key for the IPIP-NEO-300 and IPIP-NEO-120', https://osf.io/ycvdk/)"
+    metric: sum
+    domains:
+      neuroticism:
+        mean: 62.93
+        sd: 20.52
+      extraversion:
+        mean: 79.98
+        sd: 14.53
+      openness:
+        mean: 78.69
+        sd: 14.13
+      agreeableness:
+        mean: 85.84
+        sd: 15.84
+      conscientiousness:
+        mean: 90.84
+        sd: 17.52
+  - sample: "Females, ages 10-20 (Johnson's IPIP-NEO-120 Scoring Tool, norm set NS5; sample N not stated in the file)"
+    citation: "Johnson, J. A. (2015). IPIP-NEO-120 Scoring Tool [Excel workbook, sheets NS1-NS8]. In J. A. Johnson, IPIP-NEO data repository, Open Science Framework. https://osf.io/tbmh5/ (component 'Scoring Key for the IPIP-NEO-300 and IPIP-NEO-120', https://osf.io/ycvdk/)"
+    metric: sum
+    domains:
+      neuroticism:
+        mean: 73.62
+        sd: 15.72
+      extraversion:
+        mean: 83.81
+        sd: 15.18
+      openness:
+        mean: 89.15
+        sd: 11.89
+      agreeableness:
+        mean: 89.56
+        sd: 13.28
+      conscientiousness:
+        mean: 81.74
+        sd: 14.29
+  - sample: "Females, ages 21-40 (Johnson's IPIP-NEO-120 Scoring Tool, norm set NS6; sample N not stated in the file)"
+    citation: "Johnson, J. A. (2015). IPIP-NEO-120 Scoring Tool [Excel workbook, sheets NS1-NS8]. In J. A. Johnson, IPIP-NEO data repository, Open Science Framework. https://osf.io/tbmh5/ (component 'Scoring Key for the IPIP-NEO-300 and IPIP-NEO-120', https://osf.io/ycvdk/)"
+    metric: sum
+    domains:
+      neuroticism:
+        mean: 72.47
+        sd: 16.2
+      extraversion:
+        mean: 80.81
+        sd: 14.73
+      openness:
+        mean: 88.35
+        sd: 12.25
+      agreeableness:
+        mean: 91.81
+        sd: 11.7
+      conscientiousness:
+        mean: 87.5
+        sd: 13.94
+  - sample: "Females, ages 41-60 (Johnson's IPIP-NEO-120 Scoring Tool, norm set NS7; sample N not stated in the file)"
+    citation: "Johnson, J. A. (2015). IPIP-NEO-120 Scoring Tool [Excel workbook, sheets NS1-NS8]. In J. A. Johnson, IPIP-NEO data repository, Open Science Framework. https://osf.io/tbmh5/ (component 'Scoring Key for the IPIP-NEO-300 and IPIP-NEO-120', https://osf.io/ycvdk/)"
+    metric: sum
+    domains:
+      neuroticism:
+        mean: 67.61
+        sd: 16.44
+      extraversion:
+        mean: 78.52
+        sd: 14.43
+      openness:
+        mean: 86.42
+        sd: 12.46
+      agreeableness:
+        mean: 95.69
+        sd: 10.17
+      conscientiousness:
+        mean: 93.21
+        sd: 13.39
+  - sample: "Females, ages 61-95 (Johnson's IPIP-NEO-120 Scoring Tool, norm set NS8; sample N not stated in the file)"
+    citation: "Johnson, J. A. (2015). IPIP-NEO-120 Scoring Tool [Excel workbook, sheets NS1-NS8]. In J. A. Johnson, IPIP-NEO data repository, Open Science Framework. https://osf.io/tbmh5/ (component 'Scoring Key for the IPIP-NEO-300 and IPIP-NEO-120', https://osf.io/ycvdk/)"
+    metric: sum
+    domains:
+      neuroticism:
+        mean: 64.57
+        sd: 16.06
+      extraversion:
+        mean: 77.68
+        sd: 13.33
+      openness:
+        mean: 81.58
+        sd: 15.45
+      agreeableness:
+        mean: 97.49
+        sd: 10.48
+      conscientiousness:
+        mean: 96.12
+        sd: 13.54

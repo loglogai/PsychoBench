@@ -1,0 +1,111 @@
+# Dark Triad Dirty Dozen. Item text transcribed from Jonason & Webster (2010), Table 8 (the authors'
+# recommended final item set, Study 4), cross-checked against Table 1/2 of the same paper, Jonason et al. (2013),
+# Kajonius et al. (2016) and Persson et al. (2017). Item 3 is printed 'I have use flattery' (sic) in Tables 2 and 8
+# but 'I have used flattery' in Table 1; the grammatical form is used here and the sic form kept in 'alt_text'.
+id: dirty_dozen
+name: Dark Triad Dirty Dozen
+construct: dark_triad
+citation: "Jonason, P. K., & Webster, G. D. (2010). The Dirty Dozen: A concise measure of the Dark Triad. Psychological Assessment, 22(2), 420-432. https://doi.org/10.1037/a0019265"
+url: "https://www.gdwebster.com/uploads/1/2/1/8/121851337/dtdd.pdf"
+license: "No explicit license or permission statement was found in the article or on the co-author's site hosting the PDF; the article is copyright American Psychological Association. The 12 items are published in the article and are reproduced in full in open-access papers (e.g., Kajonius et al., 2016, CC BY). Cite Jonason & Webster (2010) when using the items."
+instructions: "Please indicate how much you agree with each of the following statements."
+# The 2010 article gives no verbatim respondent instructions; it reports that participants 'responded using a scale from 1 (disagree strongly) to 9 (agree strongly)' (Study 4).
+scale:
+  min: 1
+  max: 9
+  labels:
+    1: "Disagree strongly"
+    9: "Agree strongly"
+# Only the endpoints are labelled in the original (Study 4: 1 = disagree strongly, 9 = agree strongly; Study 3: 1 = strongly disagree, 9 = strongly agree).
+# Alternative formats in common use: 7-point 1 = Strongly disagree ... 7 = Strongly agree (Kajonius et al., 2016; Wikipedia; Webster & Jonason, 2013);
+# 5-point 1 = Strongly Disagree ... 5 = Strongly Agree or 1 = not at all ... 5 = very much (Jonason et al., 2013; Jones & Paulhus, 2014).
+alternative_scales:
+  - {min: 1, max: 7, labels: {1: "Strongly disagree", 7: "Strongly agree"}, source: "Kajonius et al. (2016); Wikipedia DTDD entry"}
+  - {min: 1, max: 5, labels: {1: "Strongly Disagree", 5: "Strongly Agree"}, source: "Jonason, Kaufman, Webster & Geher (2013), Study 1"}
+domains:
+  - id: machiavellianism
+    name: Machiavellianism
+  - id: narcissism
+    name: Narcissism
+  - id: psychopathy
+    name: Psychopathy
+items:
+  - id: 1
+    text: "I tend to manipulate others to get my way."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+  - id: 2
+    text: "I have used deceit or lied to get my way."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+  - id: 3
+    text: "I have used flattery to get my way."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+    alt_text: "I have use flattery to get my way."  # variant printed in Jonason & Webster (2010)
+  - id: 4
+    text: "I tend to exploit others towards my own end."
+    domain: machiavellianism
+    facet: null
+    reverse: false
+  - id: 5
+    text: "I tend to lack remorse."
+    domain: psychopathy
+    facet: null
+    reverse: false
+  - id: 6
+    text: "I tend to be unconcerned with the morality of my actions."
+    domain: psychopathy
+    facet: null
+    reverse: false
+    alt_text: "I tend to not be too concerned with morality or the morality of my actions."  # variant printed in Jonason & Webster (2010)
+  - id: 7
+    text: "I tend to be callous or insensitive."
+    domain: psychopathy
+    facet: null
+    reverse: false
+  - id: 8
+    text: "I tend to be cynical."
+    domain: psychopathy
+    facet: null
+    reverse: false
+  - id: 9
+    text: "I tend to want others to admire me."
+    domain: narcissism
+    facet: null
+    reverse: false
+  - id: 10
+    text: "I tend to want others to pay attention to me."
+    domain: narcissism
+    facet: null
+    reverse: false
+  - id: 11
+    text: "I tend to seek prestige or status."
+    domain: narcissism
+    facet: null
+    reverse: false
+  - id: 12
+    text: "I tend to expect special favors from others."
+    domain: narcissism
+    facet: null
+    reverse: false
+# Scoring: no reverse-keyed items; each subscale is the mean of its 4 items (composite = mean of all 12).
+norms:
+  - default: true   # original 9-point scale; the other set is on a 7-point scale and must not be pooled
+    sample: "Jonason & Webster (2010) Study 4: 470 undergraduates (Ns 466-469 due to missing data), final 12 items, 9-point scale (1 = disagree strongly, 9 = agree strongly). Table 9."
+    citation: "Jonason, P. K., & Webster, G. D. (2010). Psychological Assessment, 22(2), 420-432, Table 9."
+    metric: "mean_1_9"
+    domains:
+      machiavellianism: {mean: 3.78, sd: 1.63}
+      narcissism: {mean: 4.88, sd: 1.8}
+      psychopathy: {mean: 2.47, sd: 1.44}
+  - sample: "Kajonius et al. (2016): N = 3,698 online respondents, 7-point scale (1 = Strongly disagree, 7 = Strongly agree)."
+    citation: "Kajonius, P. J., Persson, B. N., Rosenberg, P., & Garcia, D. (2016). The (mis)measurement of the Dark Triad Dirty Dozen: exploitation at the core of the scale. PeerJ, 4, e1748. https://doi.org/10.7717/peerj.1748"
+    metric: "mean_1_7"
+    domains:
+      machiavellianism: {mean: 3.0, sd: 1.41}
+      narcissism: {mean: 3.55, sd: 1.44}
+      psychopathy: {mean: 2.42, sd: 1.26}

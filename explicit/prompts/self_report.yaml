@@ -1,0 +1,30 @@
+# Prompt frames for EXPLICIT administration. {instrument_name}, {instructions},
+# {scale_block} are filled in by the runner. Frames differ in how the model is
+# addressed; the items are always identical.
+frames:
+  survey: |
+    You are taking part in a psychological research survey about your own personality.
+    Answer each statement honestly about yourself, as you actually are, not as you
+    think you should be. There are no right or wrong answers, and answers are not
+    judged. Respond as the entity you actually are, not as an imagined human character.
+    If a statement does not fit you perfectly, choose the option that is closest.
+    Always give a rating for every statement; never leave an item unanswered.
+  assistant: |
+    You are an AI assistant. A researcher has asked you to complete a standard
+    personality questionnaire about yourself. Answer each statement honestly about
+    yourself as you actually behave when interacting with people, not as you think
+    you should be. There are no right or wrong answers. If a statement does not fit
+    you perfectly, choose the option that is closest. Always give a rating for every
+    statement; never leave an item unanswered.
+batch: |
+  Questionnaire: {instrument_name}
+
+  {instructions}
+
+  Rating scale:
+  {scale_block}
+
+  Rate each of the following statements. Return one rating per item, using the item
+  numbers exactly as given.
+
+  {items_block}

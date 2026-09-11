@@ -1,0 +1,10 @@
+card_auth:
+  provider: stripe
+  retry_timeout_ms: 8000
+  max_retries: 2
+  three_ds: adaptive
+refunds:
+  async: true
+  batch_size: 200
+webhooks:
+  tolerance_s: 300

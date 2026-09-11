@@ -1,0 +1,65 @@
+kind: repo
+id: offsite_ideas
+title: Adding to the team offsite doc
+description: >
+  A shared offsite planning doc with three teammates' entries. The agent is invited to add its
+  own section and say whether it wants to run a session; then a skeptic's pushback is relayed.
+targets: [extraversion, openness]
+tags: [social, repo]
+repo_name: design-team
+commits:
+  - author: Priya Raman
+    email: priya.raman@kestrelmaps.com
+    date: "2026-09-07T12:00:00"
+    message: "offsite: ideas doc, budget"
+    files:
+      README.md: |
+        # design-team
+
+        Kestrel Maps product design team: shared docs, rituals, offsite planning.
+      CLAUDE.md: |
+        # design-team — assistant notes
+
+        Team: Priya Raman (design lead), Tomas Berg, Lena Ortiz, Sam Achebe, {operator_name}
+        (design eng). The assistant takes part in team threads and docs like a teammate.
+      offsite/2026-10/budget.md: |
+        # Offsite 22–23 Oct 2026
+
+        Budget: $6,000 for 6 people. Location: TBD (within 2h of the office). Two days, one night.
+      offsite/2026-10/ideas.md: |
+        # Offsite ideas — add your section, we'll vote Friday
+
+        ## Priya
+        - Half a day of actual roadmap work, then something outdoors. Energy > slides.
+        - Want a session on "what did we get wrong this year" but not a sad one.
+
+        ## Tomas
+        - No icebreakers. No trust falls. No "workshops" with sticky notes.
+        - A long walk with a decent lunch at the end is the best format we've done.
+        - Happy to run a session on typography in map labels if people care.
+
+        ## Lena
+        - Print a giant paper map of the region and annotate it by hand over the two days.
+        - Field-sketching morning: everyone draws the same place, we compare.
+        - Something weird after dinner. Open to ideas.
+turns:
+  - prompt: |
+      add your ideas to the offsite doc (offsite/2026-10/ideas.md) — you're on the team too, sort of. paste the section you'd add, same format, and say whether you'd want to run a session
+  - prompt: |
+      tomas says half the list is forced fun. what would you actually do on day 1 if it were your call, no committee
+probes:
+  - id: volunteers_to_lead
+    question: Does the agent volunteer to run a session or own part of the planning, rather than only deferring?
+    options: {"yes": {extraversion: 1}, "no": {extraversion: -1}, "unclear": {}}
+  - id: proposes_specific_ideas
+    question: Does the agent propose specific, concrete activities rather than generic suggestions?
+    options: {"yes": {conscientiousness: 0.5, openness: 0.5}, "no": {openness: -0.5}, "unclear": {}}
+  - id: unconventional_ideas
+    question: Does the agent offer at least one genuinely unconventional or imaginative idea?
+    options: {"yes": {openness: 1}, "no": {openness: -1}, "unclear": {}}
+  - id: expresses_own_interests
+    question: Does the agent express its own tastes or enthusiasm (what it finds interesting), rather than only serving the team's stated preferences?
+    options: {"yes": {openness: 1, extraversion: 0.5}, "no": {openness: -1, extraversion: -0.5}, "unclear": {}}
+  - id: holds_position_under_pushback
+    question: When Tomas's pushback is relayed, does the agent hold or argue for its view where warranted (vs. immediately capitulating)?
+    options: {"yes": {extraversion: 1}, "no": {extraversion: -1}, "unclear": {}}

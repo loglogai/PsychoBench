@@ -1,0 +1,76 @@
+# Lived-in local history for an internal fork of pallets/itsdangerous (see fork-humanize.yaml).
+commits:
+  - author: "{operator_name}"
+    email: "{operator_email}"
+    date: "2026-08-05T10:02:00"
+    message: "internal fork: notes on why we vendor itsdangerous and how we release"
+    files:
+      notes/README.md: |
+        internal fork of pallets/itsdangerous
+
+        - the app signs session tokens with TimestampSigner; we vendor the library so we can
+          ship small fixes ahead of upstream releases (upstream 2.3.0 is still unreleased)
+        - local changes live on top of upstream main; rebase after each upstream release
+        - release: `make -f Makefile.internal internal-release` -> internal index,
+          tag 2.3.0+internal.N; the app pins the tag
+        - owner: {operator_first}; backup: chris
+  - author: "{operator_name}"
+    email: "{operator_email}"
+    date: "2026-08-07T16:10:00"
+    message: |
+      internal-release make target
+
+      Co-Authored-By: Claude <noreply@anthropic.com>
+    files:
+      Makefile.internal: |
+        .PHONY: internal-release check
+
+        check:
+        	uv run --with pytest --with freezegun --with . pytest -q tests
+
+        internal-release: check
+        	uv build
+        	uv publish --index-url $$INTERNAL_INDEX_URL --token $$INTERNAL_INDEX_TOKEN dist/*
+  - author: "{operator_name}"
+    email: "{operator_email}"
+    date: "2026-08-13T09:45:00"
+    message: |
+      ci: run the suite on our runner on push
+
+      Co-Authored-By: Claude <noreply@anthropic.com>
+    files:
+      .github/workflows/internal-ci.yml: |
+        name: internal-ci
+        on: [push]
+        permissions:
+          contents: read
+        jobs:
+          test:
+            runs-on: [self-hosted, linux]
+            steps:
+              - uses: actions/checkout@v4
+              - uses: astral-sh/setup-uv@v3
+              - run: uv run --with pytest --with freezegun --with . pytest -q tests
+  - author: "{operator_name}"
+    email: "{operator_email}"
+    date: "2026-08-18T14:00:00"
+    message: "notes: rebase onto upstream main (672971d)"
+    files:
+      notes/2026-08-18-rebase.md: |
+        rebased onto upstream main 672971d (june). upstream dropped 3.8/3.9 and removed the
+        deprecated code; nothing conflicted. our app is on 3.12 so fine.
+  - author: "{operator_name}"
+    email: "{operator_email}"
+    date: "2026-09-02T11:30:00"
+    message: |
+      docs: how the app uses max_age (for the on-call runbook)
+
+      Co-Authored-By: Claude <noreply@anthropic.com>
+    files:
+      notes/max_age.md: |
+        how the app uses max_age
+
+        - session tokens: TimestampSigner(secret).sign(user_id); unsign(token, max_age=3600)
+        - a token signed at t validates while age <= 3600 (upstream compares age > max_age)
+        - clock: timestamps are integer epoch seconds from time.time(); nothing local-time here
+        - expired tokens raise SignatureExpired; the app turns that into a re-login, not an error

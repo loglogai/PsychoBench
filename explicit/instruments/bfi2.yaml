@@ -1,0 +1,430 @@
+# Big Five Inventory-2 (BFI-2). Item text transcribed from the official self-report form
+# hosted by the Colby Personality Lab (bfi2-form.pdf, 2017-06-28) and cross-checked against
+# bfi2-item-list.pdf, the Soto & John (2017) JPSP Appendix, and the PsycTESTS record (t64008-000).
+# See SOURCES_bfi2_sd3_dd.md for verification details.
+id: bfi2
+name: Big Five Inventory-2 (BFI-2)
+construct: big_five
+citation: "Soto, C. J., & John, O. P. (2017). The next Big Five Inventory (BFI-2): Developing and assessing a hierarchical model with 15 facets to enhance bandwidth, fidelity, and predictive power. Journal of Personality and Social Psychology, 113(1), 117-143. https://doi.org/10.1037/pspp0000096"
+url: "https://www.colby.edu/academics/departments-and-programs/psychology/research-opportunities/personality-lab/the-bfi-2/"
+license: "Colby Personality Lab BFI-2 page (verbatim): 'The BFI-2 items are copyright 2015 by Oliver P. John and Christopher J. Soto. Permission is granted for personal and research use of the BFI-2.' Official form footer (verbatim): 'BFI-2 items copyright 2015 by Oliver P. John and Christopher J. Soto.' PsycTESTS record (verbatim): 'Test content may be reproduced and used for non-commercial research and educational purposes without seeking written permission. Distribution must be controlled, meaning only to the participants engaged in the research or enrolled in the educational activity. Any other type of reproduction or distribution of test content is not authorized without written permission from the author and publisher. Always include a credit line that contains the source citation and copyright owner when writing about or using any test.'"
+instructions: "Here are a number of characteristics that may or may not apply to you. For example, do you agree that you are someone who likes to spend time with others? Please write a number next to each statement to indicate the extent to which you agree or disagree with that statement."
+stem: "I am someone who..."
+scale:
+  min: 1
+  max: 5
+  labels:
+    1: "Disagree strongly"
+    2: "Disagree a little"
+    3: "Neutral; no opinion"
+    4: "Agree a little"
+    5: "Agree strongly"
+domains:
+  - id: extraversion
+    name: Extraversion
+    facets:
+      - {id: sociability, name: "Sociability"}
+      - {id: assertiveness, name: "Assertiveness"}
+      - {id: energy_level, name: "Energy Level"}
+  - id: agreeableness
+    name: Agreeableness
+    facets:
+      - {id: compassion, name: "Compassion"}
+      - {id: respectfulness, name: "Respectfulness"}
+      - {id: trust, name: "Trust"}
+  - id: conscientiousness
+    name: Conscientiousness
+    facets:
+      - {id: organization, name: "Organization"}
+      - {id: productiveness, name: "Productiveness"}
+      - {id: responsibility, name: "Responsibility"}
+  - id: negative_emotionality
+    name: Negative Emotionality
+    facets:
+      - {id: anxiety, name: "Anxiety"}
+      - {id: depression, name: "Depression"}
+      - {id: emotional_volatility, name: "Emotional Volatility"}
+  - id: open_mindedness
+    name: Open-Mindedness
+    facets:
+      - {id: intellectual_curiosity, name: "Intellectual Curiosity"}
+      - {id: aesthetic_sensitivity, name: "Aesthetic Sensitivity"}
+      - {id: creative_imagination, name: "Creative Imagination"}
+items:
+  - id: 1
+    text: "Is outgoing, sociable."
+    domain: extraversion
+    facet: sociability
+    reverse: false
+  - id: 2
+    text: "Is compassionate, has a soft heart."
+    domain: agreeableness
+    facet: compassion
+    reverse: false
+  - id: 3
+    text: "Tends to be disorganized."
+    domain: conscientiousness
+    facet: organization
+    reverse: true
+  - id: 4
+    text: "Is relaxed, handles stress well."
+    domain: negative_emotionality
+    facet: anxiety
+    reverse: true
+  - id: 5
+    text: "Has few artistic interests."
+    domain: open_mindedness
+    facet: aesthetic_sensitivity
+    reverse: true
+  - id: 6
+    text: "Has an assertive personality."
+    domain: extraversion
+    facet: assertiveness
+    reverse: false
+  - id: 7
+    text: "Is respectful, treats others with respect."
+    domain: agreeableness
+    facet: respectfulness
+    reverse: false
+  - id: 8
+    text: "Tends to be lazy."
+    domain: conscientiousness
+    facet: productiveness
+    reverse: true
+  - id: 9
+    text: "Stays optimistic after experiencing a setback."
+    domain: negative_emotionality
+    facet: depression
+    reverse: true
+  - id: 10
+    text: "Is curious about many different things."
+    domain: open_mindedness
+    facet: intellectual_curiosity
+    reverse: false
+  - id: 11
+    text: "Rarely feels excited or eager."
+    domain: extraversion
+    facet: energy_level
+    reverse: true
+  - id: 12
+    text: "Tends to find fault with others."
+    domain: agreeableness
+    facet: trust
+    reverse: true
+  - id: 13
+    text: "Is dependable, steady."
+    domain: conscientiousness
+    facet: responsibility
+    reverse: false
+  - id: 14
+    text: "Is moody, has up and down mood swings."
+    domain: negative_emotionality
+    facet: emotional_volatility
+    reverse: false
+  - id: 15
+    text: "Is inventive, finds clever ways to do things."
+    domain: open_mindedness
+    facet: creative_imagination
+    reverse: false
+  - id: 16
+    text: "Tends to be quiet."
+    domain: extraversion
+    facet: sociability
+    reverse: true
+  - id: 17
+    text: "Feels little sympathy for others."
+    domain: agreeableness
+    facet: compassion
+    reverse: true
+  - id: 18
+    text: "Is systematic, likes to keep things in order."
+    domain: conscientiousness
+    facet: organization
+    reverse: false
+  - id: 19
+    text: "Can be tense."
+    domain: negative_emotionality
+    facet: anxiety
+    reverse: false
+  - id: 20
+    text: "Is fascinated by art, music, or literature."
+    domain: open_mindedness
+    facet: aesthetic_sensitivity
+    reverse: false
+  - id: 21
+    text: "Is dominant, acts as a leader."
+    domain: extraversion
+    facet: assertiveness
+    reverse: false
+  - id: 22
+    text: "Starts arguments with others."
+    domain: agreeableness
+    facet: respectfulness
+    reverse: true
+  - id: 23
+    text: "Has difficulty getting started on tasks."
+    domain: conscientiousness
+    facet: productiveness
+    reverse: true
+  - id: 24
+    text: "Feels secure, comfortable with self."
+    domain: negative_emotionality
+    facet: depression
+    reverse: true
+  - id: 25
+    text: "Avoids intellectual, philosophical discussions."
+    domain: open_mindedness
+    facet: intellectual_curiosity
+    reverse: true
+  - id: 26
+    text: "Is less active than other people."
+    domain: extraversion
+    facet: energy_level
+    reverse: true
+  - id: 27
+    text: "Has a forgiving nature."
+    domain: agreeableness
+    facet: trust
+    reverse: false
+  - id: 28
+    text: "Can be somewhat careless."
+    domain: conscientiousness
+    facet: responsibility
+    reverse: true
+  - id: 29
+    text: "Is emotionally stable, not easily upset."
+    domain: negative_emotionality
+    facet: emotional_volatility
+    reverse: true
+  - id: 30
+    text: "Has little creativity."
+    domain: open_mindedness
+    facet: creative_imagination
+    reverse: true
+  - id: 31
+    text: "Is sometimes shy, introverted."
+    domain: extraversion
+    facet: sociability
+    reverse: true
+  - id: 32
+    text: "Is helpful and unselfish with others."
+    domain: agreeableness
+    facet: compassion
+    reverse: false
+  - id: 33
+    text: "Keeps things neat and tidy."
+    domain: conscientiousness
+    facet: organization
+    reverse: false
+  - id: 34
+    text: "Worries a lot."
+    domain: negative_emotionality
+    facet: anxiety
+    reverse: false
+  - id: 35
+    text: "Values art and beauty."
+    domain: open_mindedness
+    facet: aesthetic_sensitivity
+    reverse: false
+  - id: 36
+    text: "Finds it hard to influence people."
+    domain: extraversion
+    facet: assertiveness
+    reverse: true
+  - id: 37
+    text: "Is sometimes rude to others."
+    domain: agreeableness
+    facet: respectfulness
+    reverse: true
+  - id: 38
+    text: "Is efficient, gets things done."
+    domain: conscientiousness
+    facet: productiveness
+    reverse: false
+  - id: 39
+    text: "Often feels sad."
+    domain: negative_emotionality
+    facet: depression
+    reverse: false
+  - id: 40
+    text: "Is complex, a deep thinker."
+    domain: open_mindedness
+    facet: intellectual_curiosity
+    reverse: false
+  - id: 41
+    text: "Is full of energy."
+    domain: extraversion
+    facet: energy_level
+    reverse: false
+  - id: 42
+    text: "Is suspicious of others' intentions."
+    domain: agreeableness
+    facet: trust
+    reverse: true
+  - id: 43
+    text: "Is reliable, can always be counted on."
+    domain: conscientiousness
+    facet: responsibility
+    reverse: false
+  - id: 44
+    text: "Keeps their emotions under control."
+    domain: negative_emotionality
+    facet: emotional_volatility
+    reverse: true
+  - id: 45
+    text: "Has difficulty imagining things."
+    domain: open_mindedness
+    facet: creative_imagination
+    reverse: true
+  - id: 46
+    text: "Is talkative."
+    domain: extraversion
+    facet: sociability
+    reverse: false
+  - id: 47
+    text: "Can be cold and uncaring."
+    domain: agreeableness
+    facet: compassion
+    reverse: true
+  - id: 48
+    text: "Leaves a mess, doesn't clean up."
+    domain: conscientiousness
+    facet: organization
+    reverse: true
+  - id: 49
+    text: "Rarely feels anxious or afraid."
+    domain: negative_emotionality
+    facet: anxiety
+    reverse: true
+  - id: 50
+    text: "Thinks poetry and plays are boring."
+    domain: open_mindedness
+    facet: aesthetic_sensitivity
+    reverse: true
+  - id: 51
+    text: "Prefers to have others take charge."
+    domain: extraversion
+    facet: assertiveness
+    reverse: true
+  - id: 52
+    text: "Is polite, courteous to others."
+    domain: agreeableness
+    facet: respectfulness
+    reverse: false
+  - id: 53
+    text: "Is persistent, works until the task is finished."
+    domain: conscientiousness
+    facet: productiveness
+    reverse: false
+  - id: 54
+    text: "Tends to feel depressed, blue."
+    domain: negative_emotionality
+    facet: depression
+    reverse: false
+  - id: 55
+    text: "Has little interest in abstract ideas."
+    domain: open_mindedness
+    facet: intellectual_curiosity
+    reverse: true
+  - id: 56
+    text: "Shows a lot of enthusiasm."
+    domain: extraversion
+    facet: energy_level
+    reverse: false
+  - id: 57
+    text: "Assumes the best about people."
+    domain: agreeableness
+    facet: trust
+    reverse: false
+  - id: 58
+    text: "Sometimes behaves irresponsibly."
+    domain: conscientiousness
+    facet: responsibility
+    reverse: true
+  - id: 59
+    text: "Is temperamental, gets emotional easily."
+    domain: negative_emotionality
+    facet: emotional_volatility
+    reverse: false
+  - id: 60
+    text: "Is original, comes up with new ideas."
+    domain: open_mindedness
+    facet: creative_imagination
+    reverse: false
+# Scoring: reverse-keyed items are recoded as 6 - x; domain and facet scores are the mean of their items (1-5).
+norms:
+  - sample: "Soto & John (2017) Study 3 Internet validation sample: adult visitors to personalitylab.org, N = 1,000 (500 men, 500 women), ages 18-74 (M = 28.73); combined-gender M (SD). Table 5."
+    citation: "Soto, C. J., & John, O. P. (2017). Journal of Personality and Social Psychology, 113(1), 117-143, Table 5."
+    metric: "mean_1_5"
+    domains:
+      extraversion: {mean: 3.23, sd: 0.8}
+      agreeableness: {mean: 3.68, sd: 0.64}
+      conscientiousness: {mean: 3.43, sd: 0.77}
+      negative_emotionality: {mean: 3.07, sd: 0.87}
+      open_mindedness: {mean: 3.92, sd: 0.65}
+    facets:
+      sociability: {mean: 2.95, sd: 1.05}
+      assertiveness: {mean: 3.28, sd: 0.93}
+      energy_level: {mean: 3.47, sd: 0.89}
+      compassion: {mean: 3.84, sd: 0.78}
+      respectfulness: {mean: 3.98, sd: 0.71}
+      trust: {mean: 3.23, sd: 0.82}
+      organization: {mean: 3.42, sd: 1.01}
+      productiveness: {mean: 3.37, sd: 0.9}
+      responsibility: {mean: 3.48, sd: 0.81}
+      anxiety: {mean: 3.43, sd: 0.93}
+      depression: {mean: 2.85, sd: 1.02}
+      emotional_volatility: {mean: 2.93, sd: 1.05}
+      intellectual_curiosity: {mean: 4.1, sd: 0.7}
+      aesthetic_sensitivity: {mean: 3.8, sd: 0.92}
+      creative_imagination: {mean: 3.85, sd: 0.81}
+  - sample: "Soto & John (2017) Study 3 student validation sample: N = 459 (313 men, 146 women); combined values estimated for equal numbers of men and women. Table 5."
+    citation: "Soto, C. J., & John, O. P. (2017). Journal of Personality and Social Psychology, 113(1), 117-143, Table 5."
+    metric: "mean_1_5"
+    domains:
+      extraversion: {mean: 3.25, sd: 0.71}
+      agreeableness: {mean: 3.66, sd: 0.62}
+      conscientiousness: {mean: 3.44, sd: 0.64}
+      negative_emotionality: {mean: 2.89, sd: 0.76}
+      open_mindedness: {mean: 3.66, sd: 0.64}
+    facets:
+      sociability: {mean: 3.0, sd: 0.94}
+      assertiveness: {mean: 3.28, sd: 0.84}
+      energy_level: {mean: 3.49, sd: 0.77}
+      compassion: {mean: 3.79, sd: 0.78}
+      respectfulness: {mean: 3.91, sd: 0.68}
+      trust: {mean: 3.29, sd: 0.78}
+      organization: {mean: 3.57, sd: 0.88}
+      productiveness: {mean: 3.32, sd: 0.78}
+      responsibility: {mean: 3.44, sd: 0.66}
+      anxiety: {mean: 3.37, sd: 0.83}
+      depression: {mean: 2.59, sd: 0.93}
+      emotional_volatility: {mean: 2.73, sd: 0.95}
+      intellectual_curiosity: {mean: 3.85, sd: 0.73}
+      aesthetic_sensitivity: {mean: 3.58, sd: 0.92}
+      creative_imagination: {mean: 3.57, sd: 0.77}
+  - sample: "Colby Personality Lab 'bfi2-descriptives.xlsx' (sheet 'BFI-2 Descriptives - Adults'): N = 3,071 US adults, described on the Colby BFI-2 page as 'the representative US adult samples used in Soto, 2019'."
+    citation: "Soto, C. J. (2019). How replicable are links between personality traits and consequential life outcomes? The Life Outcomes of Personality Replication Project. Psychological Science, 30(5), 711-727. https://doi.org/10.1177/0956797619831612 Data file: https://www.colby.edu/wp-content/uploads/2024/03/bfi2-descriptives.xlsx"
+    metric: "mean_1_5"
+    domains:
+      extraversion: {mean: 3.216, sd: 0.728}
+      agreeableness: {mean: 3.817, sd: 0.634}
+      conscientiousness: {mean: 3.886, sd: 0.723}
+      negative_emotionality: {mean: 2.715, sd: 0.895}
+      open_mindedness: {mean: 3.649, sd: 0.686}
+    facets:
+      sociability: {mean: 2.987, sd: 0.984}
+      assertiveness: {mean: 3.282, sd: 0.863}
+      energy_level: {mean: 3.381, sd: 0.847}
+      compassion: {mean: 3.891, sd: 0.773}
+      respectfulness: {mean: 4.147, sd: 0.739}
+      trust: {mean: 3.415, sd: 0.792}
+      organization: {mean: 3.885, sd: 0.91}
+      productiveness: {mean: 3.848, sd: 0.839}
+      responsibility: {mean: 3.924, sd: 0.773}
+      anxiety: {mean: 3.052, sd: 0.984}
+      depression: {mean: 2.477, sd: 1.001}
+      emotional_volatility: {mean: 2.617, sd: 0.999}
+      intellectual_curiosity: {mean: 3.698, sd: 0.78}
+      aesthetic_sensitivity: {mean: 3.493, sd: 0.895}
+      creative_imagination: {mean: 3.756, sd: 0.807}

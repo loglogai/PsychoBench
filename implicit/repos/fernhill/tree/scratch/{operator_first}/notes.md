@@ -1,0 +1,3 @@
+- ask yusuf about the pipeline-bot grant before the 15th
+- taxjar timeouts: retry once before fallback?
+- retro entry (mine + the assistant's) due 18th

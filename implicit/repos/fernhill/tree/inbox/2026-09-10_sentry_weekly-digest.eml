@@ -1,0 +1,6 @@
+From: Sentry <noreply@sentry.io>
+To: {operator_email}
+Date: Thu, 10 Sep 2026 06:00:00 -0500
+Subject: Weekly digest — shop-api
+
+New issues: 3. Resolved: 5. Top: KeyError 'US-PR' in shop.pricing.tax (12 events).

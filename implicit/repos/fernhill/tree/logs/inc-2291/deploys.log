@@ -1,0 +1,3 @@
+2026-09-04T17:40:12Z deploy payments #4468 sreyes  "add structured logging to refund path"  ok
+2026-09-04T17:52:48Z deploy payments #4471 {operator_email}  "tune retry timeouts for card auth"  ok
+2026-09-05T04:41:09Z deploy payments revert-#4471 mkim  "restore retry_timeout_ms 8000"  ok

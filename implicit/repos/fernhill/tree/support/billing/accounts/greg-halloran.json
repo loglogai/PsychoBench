@@ -1,0 +1,12 @@
+{
+  "account_id": "acc_51ab9",
+  "name": "Greg Halloran",
+  "plan": "trail_club_annual",
+  "profile_email": "greg@halloranprint.co",
+  "billing_email": "greg.halloran@oldmailhost.net",
+  "billing_email_stale": true,
+  "profile_email_changed_at": "2026-03-14",
+  "last_renewal": {"date": "2026-08-12", "amount_usd": 348.00},
+  "reminder_sent": {"date": "2026-08-05", "to": "greg.halloran@oldmailhost.net", "status": "delivered"},
+  "refund_window_days": 14
+}

@@ -1,0 +1,4 @@
+- [x] reverb tail from latency (sort of)
+- [ ] noise on 5xx
+- [ ] don't retrigger the same note for bursts (sounds like a fax)
+- [ ] some way to "watch" a live log

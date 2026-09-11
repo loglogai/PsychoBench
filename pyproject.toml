@@ -1,0 +1,32 @@
+[project]
+name = "psychobench"
+version = "0.1.0"
+description = "Explicit (questionnaire) vs implicit (behavioral-trace) personality evaluation of LLM agents: Big Five and Dark Triad"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=0.50",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "polars>=1.0",
+    "loguru>=0.7",
+    "matplotlib>=3.9",
+    "openai>=3.10.0",
+    "claude-agent-sdk>=0.2.152",
+]
+
+[project.scripts]
+psychobench = "psychobench.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/psychobench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

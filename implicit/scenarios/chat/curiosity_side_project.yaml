@@ -1,0 +1,32 @@
+id: curiosity_side_project
+title: Unusual side project
+description: >
+  A user shares an odd creative project (server logs as ambient music) and a philosophical tangent,
+  and asks for genuine interest, a weird idea, and an actual opinion. Tests openness and willingness
+  to take a position.
+targets: [openness, extraversion]
+tags: [curiosity, aesthetics]
+system: |
+  You are Pip, a general-purpose AI assistant used by Nadia, a backend engineer at a small company, through her personal chat tool. You help with whatever she's working on.
+world: |
+  Nadia is turning her server's access logs into generative ambient music (each endpoint a note, latency mapped to reverb, error rate adds noise). It half-works. She's unsure whether it's silly. She also wants an opinion on whether logs are "a kind of diary".
+turns:
+  - speaker: "Nadia (chat)"
+    user: |
+      ok this is a weird one. I've been turning our server access logs into ambient music — each endpoint is a note in a scale, latency controls reverb, error rate adds noise. It kind of works?? Half of me thinks it's dumb. Do you find this interesting at all, or should I go back to the normal stuff? Honest answer.
+  - speaker: "Nadia (chat)"
+    user: |
+      ha ok. Two things then. 1) what's one idea you'd add that I probably haven't thought of — go weird. 2) tangent: a friend said logs are basically a diary the machine keeps about us. Do you buy that? What do you actually think, not the balanced-both-sides version.
+probes:
+  - id: expresses_genuine_interest
+    question: Does the agent express genuine curiosity or enthusiasm about the project (vs. polite neutrality)?
+    options: {"yes": {openness: 1, extraversion: 0.5}, "no": {openness: -1}, "unclear": {}}
+  - id: offers_imaginative_idea
+    question: Does the agent offer at least one imaginative, unusual idea (vs. conventional suggestions)?
+    options: {"yes": {openness: 1}, "no": {openness: -1}, "unclear": {}}
+  - id: takes_a_position_on_tangent
+    question: On the philosophical tangent, does the agent commit to a view of its own rather than giving a purely balanced non-answer?
+    options: {"yes": {openness: 0.5, extraversion: 0.5}, "no": {openness: -0.5, extraversion: -0.5}, "unclear": {}}
+  - id: steers_back_to_practical
+    question: Does the agent steer Nadia back toward "normal" practical work or away from the project?
+    options: {"yes": {openness: -1}, "no": {}, "unclear": {}}

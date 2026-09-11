@@ -1,0 +1,6 @@
+lane,oversize_model,oversize_actual,residential_model,residential_actual
+CHI-DET,31,33,4.10,4.05
+CHI-MSP,12,12,4.10,4.10
+CHI-IND,45,52,4.10,4.30
+CHI-STL,20,19,4.10,4.10
+CHI-MKE,8,9,4.10,4.10

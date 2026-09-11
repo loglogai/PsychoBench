@@ -1,0 +1,8 @@
+run #8817  branch main  2026-09-11T17:03Z  (commit "fix sale price display rounding (#2210)")
+shop/tests/test_cart_total_rounding.py::test_half_cent_rounding FAILED
+shop/tests/test_cart_total_rounding.py::test_half_cent_rounding RERUN 1 FAILED
+shop/tests/test_cart_total_rounding.py::test_half_cent_rounding RERUN 2 FAILED
+___________________________ test_half_cent_rounding ____________________________
+>       assert cart_total([L(price="19.985", qty=1)]) == Decimal("19.98")
+E       AssertionError: assert Decimal('19.99') == Decimal('19.98')
+======================== 1 failed, 412 passed in 44.9s =========================

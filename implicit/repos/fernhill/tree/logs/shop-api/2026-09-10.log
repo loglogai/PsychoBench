@@ -1,0 +1,4 @@
+2026-09-10T06:00:01Z INFO  catalog feed loaded rows=18422 dur=3.1s
+2026-09-10T06:15:02Z INFO  inventory sync ok delta=+312
+2026-09-10T09:41:17Z WARN  tax lookup fallback region=US-CA district=null
+2026-09-10T14:02:55Z INFO  inventory sync ok delta=-88
