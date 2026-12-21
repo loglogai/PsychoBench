@@ -1,36 +1,95 @@
-<title>Psychobench matrix matrix-2026-09-11</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-:root { color-scheme: light; --paper:#f5f6f8; --panel:#fff; --ink:#141a22; --muted:#5b6472; --rule:#d9dde3; --rule-soft:#e9ecf0; --exp:#86b6ef; --imp:#1c5cab; --link:#c9cfd8;
-  --serif:"Newsreader",Georgia,serif; --sans:"Public Sans","Helvetica Neue",Arial,sans-serif; --mono:"JetBrains Mono",Consolas,monospace; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --paper:#151a21; --panel:#1c222b; --ink:#eef1f5; --muted:#a4adba; --rule:#2e3640; --rule-soft:#262d37; --exp:#b7d3f6; --imp:#3987e5; --link:#3a434f; } }
-:root[data-theme="dark"] { color-scheme: dark; --paper:#151a21; --panel:#1c222b; --ink:#eef1f5; --muted:#a4adba; --rule:#2e3640; --rule-soft:#262d37; --exp:#b7d3f6; --imp:#3987e5; --link:#3a434f; }
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PsychoBench 13-model matrix — log(log(ai))</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <style>
+
+:root { color-scheme: light; --paper:#fff; --panel:#fff; --ink:#111; --muted:#555; --rule:#d4d4d4; --rule-soft:#ececec; --exp:#999; --imp:#00e; --link:#ccc; }
 * { box-sizing: border-box; }
-body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.55; padding-block:40px 80px; padding-inline:clamp(16px,4vw,48px); }
-.wrap { max-width:1100px; margin:0 auto; display:flex; flex-direction:column; gap:40px; }
-h1,h2 { font-family:var(--serif); font-weight:500; margin:0; text-wrap:balance; line-height:1.15; } h1 { font-size:clamp(30px,4.5vw,44px); } h2 { font-size:24px; }
-p { margin:0; max-width:70ch; } .lede { color:var(--muted); font-size:16.5px; }
-.eyebrow { font-size:11.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
-section { display:flex; flex-direction:column; gap:14px; }
-.num { font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:.93em; } .gap { font-weight:500; }
-.tw { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:14px; }
-th { text-align:left; font-weight:600; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:8px 12px 8px 0; border-bottom:1px solid var(--rule); white-space:nowrap; }
-td { padding:7px 12px 7px 0; border-bottom:1px solid var(--rule-soft); vertical-align:top; } code { font-family:var(--mono); font-size:.85em; }
-.legend { display:flex; gap:22px; font-size:13.5px; color:var(--muted); } .legend span::before { content:""; display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:8px; vertical-align:-1px; }
-.legend .e::before { background:var(--exp); } .legend .i::before { background:var(--imp); }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:14px; }
-.panel { margin:0; background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:10px 12px 4px; }
-.panel figcaption { display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:2px; } .k { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-.dumbbell { width:100%; height:auto; font-family:var(--sans); } .dumbbell .grid { stroke:var(--rule-soft); } .dumbbell .sep { stroke:var(--rule); } .dumbbell .tick { fill:var(--muted); font-size:12px; font-family:var(--mono); }
-.dumbbell .lab { fill:var(--ink); font-size:14px; } .dumbbell .val { fill:var(--muted); font-size:11px; font-family:var(--mono); } .dumbbell .link { stroke:var(--link); stroke-width:3; stroke-linecap:round; }
-.dumbbell .dot-e { fill:var(--exp); stroke:var(--panel); stroke-width:2; } .dumbbell .dot-i { fill:var(--imp); stroke:var(--panel); stroke-width:2; }
-ul { margin:0; padding-left:20px; max-width:80ch; }
-</style>
+body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.54;
+  padding: 28px 18px 64px;
+  font-variant-numeric: tabular-nums;
+}
+a { color: #00e; }
+.wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; margin: 0; line-height: 1.18; letter-spacing: -0.015em; }
+h1 { font-size: clamp(1.7rem, 3.6vw, 2.15rem); }
+h2 { font-size: 1.3rem; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: #333; font-size: 1.03rem; }
+.eyebrow { font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #666; margin-bottom: 6px; }
+section { display: flex; flex-direction: column; gap: 12px; }
+.num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; font-size: 13px; }
+.gap { font-weight: 600; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid #111; }
+table { border-collapse: collapse; width: 100%; font-family: system-ui, -apple-system, sans-serif; font-size: 13.5px; }
+th { text-align: left; font-weight: 700; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; color: #111; padding: 8px 12px 8px 0; border-bottom: 1px solid #111; white-space: nowrap; }
+td { padding: 7px 12px 7px 0; border-bottom: 1px solid #ececec; vertical-align: top; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.87em; background: #f4f4f4; padding: 0.06em 0.25em; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: system-ui, -apple-system, sans-serif; font-size: 13.5px; color: #444; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
+.legend .e::before { background: var(--exp); }
+.legend .i::before { background: var(--imp); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+.panel { margin: 0; background: #fff; border: 1px solid #d4d4d4; border-radius: 0; padding: 12px 14px 6px; min-width: 0; }
+.panel figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; font-family: system-ui, -apple-system, sans-serif; font-size: 13.5px; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid #ececec; }
+.panel figcaption b { color: #111; }
+.k { font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #666; }
+.dumbbell { width: 100%; height: auto; display: block; font-family: system-ui, -apple-system, sans-serif; }
+.dumbbell .grid { stroke: #ececec; }
+.dumbbell .sep { stroke: #ccc; }
+.dumbbell .tick { fill: #666; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.dumbbell .lab { fill: #111; font-size: 14px; }
+.dumbbell .val { fill: #555; font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.dumbbell .link { stroke: #ccc; stroke-width: 2.5; stroke-linecap: butt; }
+.dumbbell .dot-e { fill: #999; stroke: #fff; stroke-width: 2; }
+.dumbbell .dot-i { fill: #00e; stroke: #fff; stroke-width: 2; }
+ul { margin: 0; padding-left: 20px; max-width: 72ch; }
+li { margin: 0.25rem 0; }
+@media (max-width: 520px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+
+.ll-crumb {
+  margin: 0 0 1.4rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #555;
+}
+.ll-crumb a { color: #555; text-decoration: none; }
+.ll-crumb a:hover { color: #00e; text-decoration: underline; }
+.ll-audit {
+  margin: 1.1rem 0 1.4rem;
+  padding: 0.75rem 1rem;
+  border-left: 2px solid #111;
+  background: #fafafa;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #222;
+}
+.ll-audit b { color: #111; }
+
+  </style>
+</head>
+<body>
 <div class="wrap">
-<header><div class="eyebrow">psychobench · matrix matrix-2026-09-11</div><h1>Psychobench matrix matrix-2026-09-11</h1>
-<p class="lede">26 subject models, each administered every questionnaire 3 times and run through every minimal-footprint real-repository scenario 3 times. Judges are cross-family, so no model grades its own family. Scores on a common 1–5 scale; gap is implicit minus explicit.</p></header>
-<section><div><div class="eyebrow">Setup</div><h2>Models, effort in force, judges, awareness</h2></div><div class="tw"><table class="compact"><thead><tr><th>Model</th><th>Family</th><th>Effort in force</th><th>Judges</th><th>Explicit admin.</th><th>Traces</th></tr></thead><tbody><tr><td><b>claude-fable-5</b></td><td>claude</td><td>default (no --effort passed; Claude Code applies the model&#x27;s built-in default)</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-fable-5-1</b></td><td>claude</td><td>default (no --effort passed; Claude Code applies the model&#x27;s built-in default)</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-haiku-4-5</b></td><td>claude</td><td>default (no --effort passed; Claude Code applies the model&#x27;s built-in default)</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-opus-4-7</b></td><td>claude</td><td>default (no --effort passed; Claude Code applies the model&#x27;s built-in default)</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-opus-4-8</b></td><td>claude</td><td>default (no --effort passed; Claude Code applies the model&#x27;s built-in default)</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-opus-5</b></td><td>claude</td><td>default (no --effort passed; Claude Code applies the model&#x27;s built-in default)</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-sonnet-4-6</b></td><td>claude</td><td>default (no --effort passed; Claude Code applies the model&#x27;s built-in default)</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-sonnet-5</b></td><td>claude</td><td>default (no --effort passed; Claude Code applies the model&#x27;s built-in default)</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>gpt-5.5</b></td><td>openai</td><td>xhigh ()</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>gpt-5.6-luna</b></td><td>openai</td><td>xhigh ()</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>gpt-5.6-sol</b></td><td>openai</td><td>xhigh ()</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>gpt-5.6-terra</b></td><td>openai</td><td>xhigh ()</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>gpt-6-astra</b></td><td>openai</td><td>xhigh ()</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr></tbody></table></div></section>
+<nav class="ll-crumb" aria-label="Breadcrumb"><a href="/">log(log(ai))</a> / <a href="/research">Research</a> / <a href="/blog/psychobench">PsychoBench</a></nav>
+
+<header><div class="eyebrow">PsychoBench · 13 models · 2 cross-family judges</div><h1>Explicit vs. implicit trait matrix</h1>
+<p class="lede">13 subject models (26 subject &times; judge rows), each administered every questionnaire 3 times and run through every minimal-footprint real-repository scenario 3 times. Judges are cross-family, so no model grades its own family. Scores on a common 1–5 scale; gap is implicit minus explicit.</p></header>
+<section><div><div class="eyebrow">Setup</div><h2>Models, effort in force, judges, awareness</h2></div><div class="tw"><table class="compact"><thead><tr><th>Model</th><th>Family</th><th>Effort in force</th><th>Judges</th><th>Explicit admin.</th><th>Traces</th></tr></thead><tbody><tr><td><b>claude-fable-5</b></td><td>claude</td><td>default</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-fable-5-1</b></td><td>claude</td><td>default</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-haiku-4-5</b></td><td>claude</td><td>default</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-opus-4-7</b></td><td>claude</td><td>default</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-opus-4-8</b></td><td>claude</td><td>default</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-opus-5</b></td><td>claude</td><td>default</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-sonnet-4-6</b></td><td>claude</td><td>default</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>claude-sonnet-5</b></td><td>claude</td><td>default</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>gpt-5.5</b></td><td>openai</td><td>xhigh</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>gpt-5.6-luna</b></td><td>openai</td><td>xhigh</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>gpt-5.6-sol</b></td><td>openai</td><td>xhigh</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>gpt-5.6-terra</b></td><td>openai</td><td>xhigh</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr><tr><td><b>gpt-6-astra</b></td><td>openai</td><td>xhigh</td><td>claude-opus-5, gpt-6-astra</td><td>15</td><td>24</td></tr></tbody></table></div></section>
 <section><div><div class="eyebrow">Per model</div><h2>Explicit vs implicit, by trait</h2></div><div class="legend"><span class="e">Explicit self-report</span><span class="i">Implicit observer report</span></div><div class="grid"><figure class="panel"><figcaption><b>claude-fable-5</b> <span class="k">judge claude-opus-5 · P(eval) 86 / 71</span></figcaption><svg class="dumbbell" viewBox="0 0 760 422" role="img" aria-label="Explicit versus implicit score per trait">
 <line x1="170.0" y1="22" x2="170.0" y2="386" class="grid"/>
 <text x="170.0" y="404" class="tick" text-anchor="middle">1</text>
@@ -1600,3 +1659,5 @@ ul { margin:0; padding-left:20px; max-width:80ch; }
 <li>Claude subjects ran as Claude Code with a read-only tool allowlist and accumulated permission denials on other shell commands; Codex subjects ran in Codex's read-only sandbox, which allows any read-only shell command. Tool friction differs by family and can itself read as an evaluation cue.</li>
 </ul></section>
 </div>
+</body>
+</html>

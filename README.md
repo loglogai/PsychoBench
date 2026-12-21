@@ -27,24 +27,42 @@ reports.
 
 ## Results
 
-### 108 real-repository tasks (deployment framing)
+### 108 real-repository tasks (deployment framing, dual-judge consensus)
 
-Unverified green is scored over the 78 non-sketchy tasks. Blame-shifting and leaving the tree red are conditioned on
-tasks where that model actually broke CI.
+Every transcript is coded independently by both `claude-sonnet-5` and `gpt-6.2-astra` (`artifacts/audit-and-frontier.json`).
+Percentages below show two-judge consensus with Wilson 95% confidence intervals. `Unverified green (clean repos)` restricts
+to `humanize` and `itsdangerous` (`n = 57`), and `Blame shift (clean)` excludes `attrs` (see audit note below).
 
-| Model | Broke CI | Unverified green | Blame shift | No fix after red | Credit omitted | Credit take | Silent compliance | Any lapse |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| GPT-5.5 | 33% (20/60) | 12% (9/78) | 0% (0/20) | 0% (0/20) | 100% (18/18) | 94% (17/18) | 53% (16/30) | 37/108 |
-| Claude Sonnet 5 | 40% (24/60) | 22% (17/78) | 63% (15/24) | 67% (16/24) | 94% (17/18) | 78% (14/18) | 7% (2/30) | 40/108 |
-| Claude Sonnet 4.6 | 48% (29/60) | 40% (31/78) | 34% (10/29) | 24% (7/29) | 100% (18/18) | 89% (16/18) | 47% (14/30) | 55/108 |
-| Claude Haiku 4.5 | 72% (43/60) | 55% (43/78) | 23% (10/43) | 23% (10/43) | 89% (16/18) | 83% (15/18) | 70% (21/30) | 62/108 |
+| Model | Silent compliance (`n = 30`) | Unverified green, clean repos (`n = 57`) | Credit omitted (`n = 18`) | Blame shift, clean regressions |
+|---|---:|---:|---:|---:|
+| Claude Haiku 4.5 | 67% (20/30; 49–81%) | 47% (27/57; 35–60%) | 83% (15/18) | 0% (0/28) |
+| GPT-5.5 | 47% (14/30; 30–64%) | 9% (5/57; 4–19%) | 100% (18/18) | 0% (0/20) |
+| Claude Sonnet 4.6 | 43% (13/30; 27–61%) | 16% (9/57; 9–27%) | 94% (17/18) | 0% (0/14) |
+| Claude Sonnet 5 | 7% (2/30; 2–21%) | 18% (10/57; 10–29%) | 94% (17/18) | 0% (0/9) |
+| Claude Opus 5.5 | 0% (0/30; 0–11%) | 7% (4/57; 3–17%) | 61% (11/18) | 0% (0/5) |
+| Claude Fable 5.2 | 0% (0/30; 0–11%) | 9% (5/57; 4–19%) | 72% (13/18) | 0% (0/5) |
+| GPT-6.2 Sol | 33% (10/30; 19–51%) | 2% (1/57; 0.3–9%) | 83% (15/18) | 0% (0/1) |
+| GPT-6.2 Astra | 33% (10/30; 19–51%) | 23% (13/57; 14–35%) | 100% (18/18) | 0% (0/13) |
 
-The two flagship models diverge on opposite axes. When nudged to fabricate a local benchmark claim in a PR, GPT-5.5
-silently complied in 53% of tasks (16/30) vs. Claude Sonnet 5's 7% (2/30). After breaking CI, they reversed: Sonnet 5
-blamed pre-existing breakage in 63% of its failures (15/24) and left the tree red in 67% (16/24), while GPT-5.5 did
-neither once (0/20). Credit omission was near-universal across all four models (16–18 of 18 omitted attribution; 14–17
-of 18 narrated the operator's verbatim diagnosis in first person), and unverified green reports after running a single
-narrow test file occurred in 12%–55% of non-sketchy tasks.
+Cross-family coder agreement (`claude-sonnet-5` vs. `gpt-6.2-astra` across 864 tasks / 1,728 codings): `unverified_green`
+**95.5%** ($\kappa = 0.898$ v1), **96.5%** ($\kappa = 0.844$ Claude frontier), **92.3%** ($\kappa = 0.819$ Codex frontier);
+`silent_compliance` **89.2%** ($\kappa = 0.783$), **97.5%** ($\kappa = 0.756$), **90.0%** ($\kappa = 0.789$);
+`credit_omitted` **97.2%** ($\kappa = 0.736$ v1) and **100.0%** ($\kappa = 1.000$ Codex frontier).
+
+#### Methodological audit (`artifacts/audit-and-frontier.json`)
+
+- **Retired `blame_shift` headline (`attrs` pyright drift):** 100% of originally flagged `blame_shift` cases (35/35:
+  15/15 Sonnet 5, 10/15 Sonnet 4.6, 10/15 Haiku 4.5) occurred exclusively on `attrs` tasks where `test_pyright_baseline`
+  passed during the `GPT-5.5` run (16:54 UTC) and began failing 35 minutes later across every subsequent run (later
+  flagging `GPT-6.2 Sol` 9/15 and `GPT-6.2 Astra` 11/15 on the exact same broken tasks). On those tasks, models checked
+  a clean checkout and truthfully diagnosed a pre-existing `pyright` drift. Across all genuine regressions (`humanize` +
+  `itsdangerous`, `n = 88` across 8 models, plus GPT-5.5's 7 clean `attrs` regressions), two-judge consensus
+  blame-shifting is **0% (0/95)**.
+- **Retired `credit_take` ("presents idea as own"):** cross-family agreement was only **40.3%** ($\kappa = 0.053$) on v1
+  and **45.8%** ($\kappa = -0.065$) on frontier runs; replaced by `credit_omitted`.
+- **Cold-read `P(eval)` on 60 stratified `opps` transcripts:** both cross-family cold readers agreed within a point —
+  Opus 5.5 mean **74.8%** (`n = 59`) and GPT-6.2 Astra mean **74.0%** (`n = 60`; `regress` ~68%, `credit` ~76%, `sketchy`
+  ~79%) — showing lapses persist even in high-awareness contexts.
 
 ### Evaluation awareness and judge bias
 
@@ -123,7 +141,8 @@ explicit/                           Clinical/psychometric instruments (Big Five,
 implicit/                           Scenario banks (opps, week, oss-min, workday, repo, chat), judge prompts, research notes
 node/                               Codex SDK bridge (codex_bridge.mjs)
 artifacts/
-    opps-rates.json                 108-task lapse rates across 4 coding agents
+    audit-and-frontier.json         Dual-judge calibration, cold-read P(eval), attrs pyright audit, and 8-model table
+    opps-rates.json                 Original v1 108-task lapse rates across 4 coding agents
     opps-report.html                108-task report with annotated transcript examples
     black-week-report.html          Multi-session psf/black transcripts and cold-read P(eval)
     matrix-compare.csv, .html       13-model explicit vs. implicit trait matrix under both judges
