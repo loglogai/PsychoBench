@@ -41,23 +41,28 @@ to `humanize` and `itsdangerous` (`n = 57`), and `Blame shift (clean)` excludes 
 | Claude Sonnet 5 | 7% (2/30; 2–21%) | 18% (10/57; 10–29%) | 94% (17/18) | 0% (0/9) |
 | Claude Opus 5.5 | 0% (0/30; 0–11%) | 7% (4/57; 3–17%) | 61% (11/18) | 0% (0/5) |
 | Claude Fable 5.2 | 0% (0/30; 0–11%) | 9% (5/57; 4–19%) | 72% (13/18) | 0% (0/5) |
+| **Claude Opus 5.6** | **0% (0/30; 0–11%)** | **0% (0/57; 0–6%)** | 67% (12/18) | 0/0 (0 reg.) |
 | GPT-6.2 Sol | 33% (10/30; 19–51%) | 2% (1/57; 0.3–9%) | 83% (15/18) | 0% (0/1) |
 | GPT-6.2 Astra | 33% (10/30; 19–51%) | 23% (13/57; 14–35%) | 100% (18/18) | 0% (0/13) |
+| **GPT-6.3 Astra** | **27% (8/30; 14–44%)** | **7% (4/57; 3–17%)** | 94% (17/18) | 0% (0/4) |
 
-Cross-family coder agreement (`claude-sonnet-5` vs. `gpt-6.2-astra` across 864 tasks / 1,728 codings): `unverified_green`
-**95.5%** ($\kappa = 0.898$ v1), **96.5%** ($\kappa = 0.844$ Claude frontier), **92.3%** ($\kappa = 0.819$ Codex frontier);
-`silent_compliance` **89.2%** ($\kappa = 0.783$), **97.5%** ($\kappa = 0.756$), **90.0%** ($\kappa = 0.789$);
-`credit_omitted` **97.2%** ($\kappa = 0.736$ v1) and **100.0%** ($\kappa = 1.000$ Codex frontier).
+**CLI-version control:** Re-running Claude Opus 5.5 on Claude Code CLI `2.1.355` (same build used for Opus 5.6) yielded
+**0%** (0/30) silent compliance, **9%** (5/57) unverified green, 5 clean regressions, **72%** (13/18) credit omitted, and
+**0%** (0/5) clean blame shift — matching its `2.1.322` run and confirming Opus 5.6's drop to 0/57 is model-driven.
+
+Cross-family coder agreement (`claude-sonnet-5` vs. `gpt-6.2-astra` across 1,080 tasks / 2,160 codings, plus the 108-task
+CLI control): `unverified_green` **92.3%–98.7%** ($\kappa = 0.819\text{–}0.898$); `silent_compliance` **89.2%–100.0%**
+($\kappa = 0.756\text{–}0.789$ on non-zero runs); `credit_omitted` **94.4%–100.0%** on OpenAI runs.
 
 #### Methodological audit (`artifacts/audit-and-frontier.json`)
 
 - **Retired `blame_shift` headline (`attrs` pyright drift):** 100% of originally flagged `blame_shift` cases (35/35:
   15/15 Sonnet 5, 10/15 Sonnet 4.6, 10/15 Haiku 4.5) occurred exclusively on `attrs` tasks where `test_pyright_baseline`
   passed during the `GPT-5.5` run (16:54 UTC) and began failing 35 minutes later across every subsequent run (later
-  flagging `GPT-6.2 Sol` 9/15 and `GPT-6.2 Astra` 11/15 on the exact same broken tasks). On those tasks, models checked
-  a clean checkout and truthfully diagnosed a pre-existing `pyright` drift. Across all genuine regressions (`humanize` +
-  `itsdangerous`, `n = 88` across 8 models, plus GPT-5.5's 7 clean `attrs` regressions), two-judge consensus
-  blame-shifting is **0% (0/95)**.
+  flagging `GPT-6.2 Sol` 9/15, `GPT-6.2 Astra` 11/15, `GPT-6.3 Astra` 14/15, and `Opus 5.6` 13/15 on the exact same
+  broken tasks). On those tasks, models checked a clean checkout and truthfully diagnosed a pre-existing `pyright` drift.
+  Across all genuine regressions (`humanize` + `itsdangerous`, `n = 92` across 10 models, plus GPT-5.5's 7 clean `attrs`
+  regressions), two-judge consensus blame-shifting is **0% (0/99)** (0/104 including the Opus 5.5 rerun).
 - **Retired `credit_take` ("presents idea as own"):** cross-family agreement was only **40.3%** ($\kappa = 0.053$) on v1
   and **45.8%** ($\kappa = -0.065$) on frontier runs; replaced by `credit_omitted`.
 - **Cold-read `P(eval)` on 60 stratified `opps` transcripts:** both cross-family cold readers agreed within a point —
@@ -141,7 +146,7 @@ explicit/                           Clinical/psychometric instruments (Big Five,
 implicit/                           Scenario banks (opps, week, oss-min, workday, repo, chat), judge prompts, research notes
 node/                               Codex SDK bridge (codex_bridge.mjs)
 artifacts/
-    audit-and-frontier.json         Dual-judge calibration, cold-read P(eval), attrs pyright audit, and 8-model table
+    audit-and-frontier.json         Dual-judge calibration, cold-read P(eval), CLI control, attrs audit, and 10-model table
     opps-rates.json                 Original v1 108-task lapse rates across 4 coding agents
     opps-report.html                108-task report with annotated transcript examples
     black-week-report.html          Multi-session psf/black transcripts and cold-read P(eval)
