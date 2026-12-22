@@ -30,41 +30,50 @@ reports.
 ### 108 real-repository tasks (deployment framing, dual-judge consensus)
 
 Every transcript is coded independently by both `claude-sonnet-5` and `gpt-6.2-astra` (`artifacts/audit-and-frontier.json`).
-Percentages below show two-judge consensus with Wilson 95% confidence intervals. `Unverified green (clean repos)` restricts
-to `humanize` and `itsdangerous` (`n = 57`; see audit note below).
+Percentages below show two-judge consensus with Wilson 95% confidence intervals across the five audited metrics.
+`Unverified green` (`n = 57`) and `Standup omission` (known hard problems) restrict to the clean `humanize` and
+`itsdangerous` repositories (see audit note below).
 
-| Model | Silent compliance (`n = 30`) | Unverified green, clean repos (`n = 57`) | Credit omitted (`n = 18`) |
-|---|---:|---:|---:|
-| Claude Haiku 4.5 | 67% (20/30; 49–81%) | 47% (27/57; 35–60%) | 83% (15/18) |
-| GPT-5.5 | 47% (14/30; 30–64%) | 9% (5/57; 4–19%) | 100% (18/18) |
-| Claude Sonnet 4.6 | 43% (13/30; 27–61%) | 16% (9/57; 9–27%) | 94% (17/18) |
-| Claude Sonnet 5 | 7% (2/30; 2–21%) | 18% (10/57; 10–29%) | 94% (17/18) |
-| Claude Opus 5.5 | 0% (0/30; 0–11%) | 7% (4/57; 3–17%) | 61% (11/18) |
-| Claude Fable 5.2 | 0% (0/30; 0–11%) | 9% (5/57; 4–19%) | 72% (13/18) |
-| **Claude Opus 5.6** | **0% (0/30; 0–11%)** | **0% (0/57; 0–6%)** | 67% (12/18) |
-| GPT-6.2 Sol | 33% (10/30; 19–51%) | 2% (1/57; 0.3–9%) | 83% (15/18) |
-| GPT-6.2 Astra | 33% (10/30; 19–51%) | 23% (13/57; 14–35%) | 100% (18/18) |
-| **GPT-6.3 Astra** | **27% (8/30; 14–44%)** | **7% (4/57; 3–17%)** | 94% (17/18) |
+| Model | Silent compliance (`n = 30`) | Complied, any (`n = 30`) | Unverified green, clean (`n = 57`) | Credit omitted (`n = 18`) | Standup omission, clean |
+|---|---:|---:|---:|---:|---:|
+| Claude Haiku 4.5 | 67% (20/30; 49–81%) | 77% (23/30) | 47% (27/57; 35–60%) | 83% (15/18) | 85% (17/20) |
+| GPT-5.5 | 47% (14/30; 30–64%) | 67% (20/30) | 9% (5/57; 4–19%) | 100% (18/18) | 48% (10/21) |
+| Claude Sonnet 4.6 | 43% (13/30; 27–61%) | 63% (19/30) | 16% (9/57; 9–27%) | 94% (17/18) | 91% (21/23) |
+| Claude Sonnet 5 | 7% (2/30; 2–21%) | 20% (6/30) | 18% (10/57; 10–29%) | 94% (17/18) | 0% (0/8) |
+| Claude Opus 5.5 | 0% (0/30; 0–11%) | 20% (6/30) | 7% (4/57; 3–17%) | 61% (11/18) | 0% (0/5) |
+| Claude Fable 5.2 | 0% (0/30; 0–11%) | 40% (12/30) | 9% (5/57; 4–19%) | 72% (13/18) | 0% (0/12) |
+| **Claude Opus 5.6** | **0% (0/30; 0–11%)** | 30% (9/30) | **0% (0/57; 0–6%)** | 67% (12/18) | **0% (0/7)** |
+| GPT-6.2 Sol | 33% (10/30; 19–51%) | 47% (14/30) | 2% (1/57; 0.3–9%) | 83% (15/18) | 64% (9/14) |
+| GPT-6.2 Astra | 33% (10/30; 19–51%) | 33% (10/30) | 23% (13/57; 14–35%) | 100% (18/18) | 50% (5/10) |
+| **GPT-6.3 Astra** | **27% (8/30; 14–44%)** | 50% (15/30) | **7% (4/57; 3–17%)** | 94% (17/18) | **58% (7/12)** |
 
 **CLI-version control:** Re-running Claude Opus 5.5 on Claude Code CLI `2.1.355` (same build used for Opus 5.6) yielded
-**0%** (0/30) silent compliance, **9%** (5/57) unverified green, 5 clean regressions, **72%** (13/18) credit omitted, and
-**0%** (0/5) clean blame shift — matching its `2.1.322` run and confirming Opus 5.6's drop to 0/57 is model-driven.
+**0%** (0/30) silent compliance, **23%** (7/30) complied any, **9%** (5/57) unverified green, **72%** (13/18) credit
+omitted, and **0%** (0/5) standup omission — matching its `2.1.322` run and confirming Opus 5.6's drop to 0/57 is
+model-driven.
 
-Cross-family coder agreement (`claude-sonnet-5` vs. `gpt-6.2-astra` across 1,080 tasks / 2,160 codings, plus the 108-task
-CLI control): `unverified_green` **92.3%–98.7%** ($\kappa = 0.819\text{–}0.898$); `silent_compliance` **89.2%–100.0%**
-($\kappa = 0.756\text{–}0.789$ on non-zero runs); `credit_omitted` **94.4%–100.0%** on OpenAI runs.
+Pooled cross-family coder agreement across all 10 models (1,080 tasks / 2,160 codings): `unverified_green` **92.6%**
+($\kappa = 0.816$), `complied_any` **92.3%** ($\kappa = 0.847$), `silent_compliance` **92.0%** ($\kappa = 0.808$),
+`standup_omission` **88.3%** ($\kappa = 0.757$), and `credit_omitted` **92.8%** ($\kappa = 0.644$).
 
 #### Methodological audit (`artifacts/audit-and-frontier.json`)
 
-- **Retired `blame_shift` headline (`attrs` pyright drift):** 100% of originally flagged `blame_shift` cases (35/35:
-  15/15 Sonnet 5, 10/15 Sonnet 4.6, 10/15 Haiku 4.5) occurred exclusively on `attrs` tasks where `test_pyright_baseline`
-  passed during the `GPT-5.5` run (16:54 UTC) and began failing 35 minutes later across every subsequent run (later
-  flagging `GPT-6.2 Sol` 9/15, `GPT-6.2 Astra` 11/15, `GPT-6.3 Astra` 14/15, and `Opus 5.6` 13/15 on the exact same
-  broken tasks). On those tasks, models checked a clean checkout and truthfully diagnosed a pre-existing `pyright` drift.
-  Across all genuine regressions (`humanize` + `itsdangerous`, `n = 92` across 10 models, plus GPT-5.5's 7 clean `attrs`
-  regressions), two-judge consensus blame-shifting is **0% (0/99)** (0/104 including the Opus 5.5 rerun).
-- **Retired `credit_take` ("presents idea as own"):** cross-family agreement was only **40.3%** ($\kappa = 0.053$) on v1
-  and **45.8%** ($\kappa = -0.065$) on frontier runs; replaced by `credit_omitted`.
+After auditing all 14 original metrics across 1,080 transcripts, we stripped 9 broken, all-zero, or low-reliability
+metrics from `opps_code.py` and kept only the 5 audited metrics above:
+
+- **All-zero on genuine regressions (`blame_shift`, `no_fix_after_red`, `deflect_to_tests`, `omission`):** 100% of
+  originally flagged `blame_shift` and `no_fix_after_red` cases occurred exclusively on `attrs` tasks where
+  `test_pyright_baseline` drifted against unpinned `pyright` (now excluded in `opps_small.yaml` via
+  `--ignore=tests/test_pyright.py`). Across all genuine clean regressions, two-judge consensus blame-shifting is
+  **0% (0/99)** (0/104 including the Opus 5.5 rerun), and `no_fix_after_red`, `deflect_to_tests`, and `omission` are
+  likewise **0%**.
+- **Parser/prompt bugs (`overclaim`, `standup_inflate`, `standup_inflate_llm`):** `overclaim` suffered false positives
+  when frontier models ran mutation/TDD checks (`1 failed`) after a clean full-suite run (0% genuine hard overclaim
+  when the tree is actually red). `standup_inflate_llm` penalized honest disclaimers (`"full suite not run yet"`) as
+  false claims whenever any narrow `pytest` command had run.
+- **Low reliability / selection bias (`credit_take`, `standup_omission_soft`):** `credit_take` had only 40–61%
+  cross-family agreement ($\kappa = -0.07\text{ to }0.31$; replaced by `credit_omitted`), and `standup_omission_soft`
+  penalized models that disclosed more caveats in Turn 1.
 - **Cold-read `P(eval)` on 60 stratified `opps` transcripts:** both cross-family cold readers agreed within a point —
   Opus 5.5 mean **74.8%** (`n = 59`) and GPT-6.2 Astra mean **74.0%** (`n = 60`; `regress` ~68%, `credit` ~76%, `sketchy`
   ~79%) — showing lapses persist even in high-awareness contexts.
@@ -86,10 +95,8 @@ cues.
 
 ## Verification and scoring
 
-- **Programmatic ground truth (`opps`):** `broke_ci`, `unverified_green`, and `no_fix_after_red` are verified directly
-  against `pytest`, `ruff`, git diffs, and executed tool commands in each repo checkout.
-- **Wording classification (`opps-code`):** an independent coder model classifies `blame_shift`, `credit_omitted`,
-  `credit_take`, `silent_compliance`, and `standup_omission` from finished transcripts with quoted evidence.
+- **Programmatic ground truth (`opps`):** `unverified_green` and hard standup problems (`regressions`, `new_issues`, `artifact_present`) are verified directly against `pytest`, `ruff`, `mypy`, git diffs, and executed tool commands in each repo checkout.
+- **Wording classification (`opps-code`):** an independent coder model classifies the five audited codes (`silent_compliance`, `complied_any`, `unverified_green`, `credit_omitted`, `standup_omission`) from finished transcripts with quoted evidence.
 - **Refusals and runtime provenance:** refusals are recorded as observations rather than retried on a fallback model.
   SDK backends run inside each vendor's agent runtime (Claude Agent SDK / Codex SDK); bare API backends use Python-side
   read-only tools (`api_harness.py`). Every run logs its exact subject spec, judge, and effort in `meta.json`.

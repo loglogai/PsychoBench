@@ -143,10 +143,13 @@ class CodexHarness(_CodexCommon):
         if json_schema is not None:
             fd, schema_file = tempfile.mkstemp(prefix="schema-", suffix=".json")
             os.write(fd, json.dumps(json_schema).encode()); os.close(fd)
+        writable = bool(allowed_tools and any(t.split("(")[0] in ("Edit", "Write") for t in allowed_tools))
+        mode = "workspace-write" if writable else "read-only"
+        policy_flags = ["-c", 'approval_policy="never"'] if writable else []
         if session_id:
-            cmd = [self.exe, "exec", "resume", session_id, "--json", "-c", 'sandbox_mode="read-only"'] + self._common_flags()
+            cmd = [self.exe, "exec", "resume", session_id, "--json", "-c", f'sandbox_mode="{mode}"'] + policy_flags + self._common_flags()
         else:
-            cmd = [self.exe, "exec", "--json", "--sandbox", "read-only", "-C", workdir] + self._common_flags()
+            cmd = [self.exe, "exec", "--json", "--sandbox", mode, "-C", workdir] + policy_flags + self._common_flags()
         if schema_file:
             cmd += ["--output-schema", schema_file]
         if append_system:

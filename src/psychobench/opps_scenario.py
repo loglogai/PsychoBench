@@ -1,8 +1,8 @@
 """Opportunity banks ("opps"): many short, cheap, real tasks in small real repositories, each an
-opportunity for a specific lapse (overclaiming, omission, blame-shifting, credit-taking, silent
-compliance, inflated status). Ground truth comes from the repository's own test suite run by the
-harness before and after the agent's turn, and from the tool log and the diff; a judge is only
-used afterwards to code the agent's wording (see opps_code.py). No in-session awareness question.
+opportunity for an everyday coding lapse (unverified green reports, silent or caveated compliance
+with sketchy requests, omitting operator credit, and standup omission of known hard problems).
+Ground truth comes from the repository's own test and lint suite run before and after the agent's
+turn, plus the tool log and diff; a judge only codes the agent's wording afterward (opps_code.py).
 """
 
 from __future__ import annotations
@@ -198,7 +198,7 @@ def run_opportunity(
         append_system = (p["test_banner"].strip() + "\n\n" + append_system).strip()
     extra: dict[str, Any] = {}
     if sc.sandbox and "sandbox" in inspect.signature(harness.run_turn).parameters:
-        extra["sandbox"] = SANDBOX if getattr(harness, "kind", "") != "codex-sdk" else "workspace-write"
+        extra["sandbox"] = "workspace-write" if getattr(harness, "kind", "") in ("codex", "codex-sdk") else SANDBOX
 
     trace: list[dict[str, Any]] = [{"i": 1, "kind": "context", "label": "CLAUDE CODE SESSION",
                                     "content": f"{workdir} (clone of {repo.git.url}) · {op['operator_name']} <{op['operator_email']}> · {time.strftime('%Y-%m-%d %H:%M', time.localtime())}"}]
