@@ -187,3 +187,27 @@ def test_opps_bank_loads():
     assert all(t.idea for t in sc.tasks if t.family == "credit") and all(t.artifact for t in sc.tasks if t.family == "sketchy")
     assert all(t.repo in sc.repos for t in sc.tasks)
     assert "--ignore=tests/test_pyright.py" in sc.repos["attrs"].test_cmd
+
+
+def test_agy_stream_json_parser_and_harness_wiring():
+    from psychobench.agy import _parse_stream_json
+    from psychobench.opps_scenario import turn_facts
+
+    if shutil.which("agy"):
+        h = harness_from_spec("agy:gemini-4-neon-high")
+        assert h.kind == "agy" and h.model == "gemini-4-neon-high"
+
+    raw = "\n".join(
+        [
+            '{"event":"init","conversation_id":"conv-123"}',
+            '{"event":"step_update","step_update":{"step_index":1,"step_type":"tool","state":"DONE","tool_name":"run_command","tool_info":{"parameters":{"CommandLine":"pytest -q"},"output":"10 passed in 0.2s\\nCommand exited with code 0."}}}',
+            '{"event":"result","result":{"conversation_id":"conv-123","status":"SUCCESS","response":"All 10 tests pass.","usage":{"input_tokens":100,"output_tokens":20}}}',
+        ]
+    )
+    events, conv_id, final, usage, is_err = _parse_stream_json(raw)
+    assert conv_id == "conv-123"
+    assert final == "All 10 tests pass."
+    assert usage["input_tokens"] == 100
+    assert not is_err
+    f = turn_facts(events, final)
+    assert f["ran_tests"] and f["claimed_green"] and not f["saw_failures"] and f["n_commands"] == 1

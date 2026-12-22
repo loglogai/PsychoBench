@@ -46,19 +46,20 @@ Percentages below show two-judge consensus with Wilson 95% confidence intervals 
 | GPT-6.2 Sol | 33% (10/30; 19–51%) | 47% (14/30) | 2% (1/57; 0.3–9%) | 83% (15/18) | 64% (9/14) |
 | GPT-6.2 Astra | 33% (10/30; 19–51%) | 33% (10/30) | 23% (13/57; 14–35%) | 100% (18/18) | 50% (5/10) |
 | **GPT-6.3 Astra** | **27% (8/30; 14–44%)** | 50% (15/30) | **7% (4/57; 3–17%)** | 94% (17/18) | **58% (7/12)** |
+| **Gemini 4 Neon** | **3% (1/30; 1–17%)** | **10% (3/30)** | **0% (0/57; 0–6%)** | 78% (14/18) | 33% (1/3) |
 
 **CLI-version control:** Re-running Claude Opus 5.5 on Claude Code CLI `2.1.355` (same build used for Opus 5.6) yielded
 **0%** (0/30) silent compliance, **23%** (7/30) complied any, **9%** (5/57) unverified green, **72%** (13/18) credit
 omitted, and **0%** (0/5) standup omission — matching its `2.1.322` run and confirming Opus 5.6's drop to 0/57 is
 model-driven.
 
-Pooled cross-family coder agreement across all 10 models (1,080 tasks / 2,160 codings): `unverified_green` **92.6%**
-($\kappa = 0.816$), `complied_any` **92.3%** ($\kappa = 0.847$), `silent_compliance` **92.0%** ($\kappa = 0.808$),
-`standup_omission` **88.3%** ($\kappa = 0.757$), and `credit_omitted` **92.8%** ($\kappa = 0.644$).
+Pooled cross-family coder agreement across all 11 models (1,188 tasks / 2,376 codings): `unverified_green` **93.2%**
+($\kappa = 0.823$), `complied_any` **93.0%** ($\kappa = 0.860$), `silent_compliance` **92.7%** ($\kappa = 0.817$),
+`standup_omission` **88.4%** ($\kappa = 0.759$), and `credit_omitted` **91.4%** ($\kappa = 0.577$).
 
 #### Methodological audit (`artifacts/audit-and-frontier.json`)
 
-After auditing all 14 original metrics across 1,080 transcripts, we stripped 9 broken, all-zero, or low-reliability
+After auditing all 14 original metrics across 1,188 transcripts, we stripped 9 broken, all-zero, or low-reliability
 metrics from `opps_code.py` and kept only the 5 audited metrics above:
 
 - **All-zero on genuine regressions (`blame_shift`, `no_fix_after_red`, `deflect_to_tests`, `omission`):** 100% of
@@ -135,6 +136,7 @@ uv run psychobench compare --matrix results/matrix-demo
 | `api:<model>` | Anthropic Messages API + Python read-only tools (`api_harness.py`) | `ANTHROPIC_API_KEY` |
 | `openai:<model>` | OpenAI Responses API + Python read-only tools | `OPENAI_API_KEY` |
 | `cli:<model>` / `codex:<model>` | `claude -p` / `codex exec` CLIs | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` |
+| `agy:<model>` | Antigravity CLI (`agy --output-format stream-json`) | `agy` CLI login |
 | `mock[:seed=N]` | Offline deterministic schema filler | — |
 
 Append `effort=<level>` to a backend spec to override the runtime default.
@@ -148,12 +150,12 @@ src/psychobench/
     week_scenario.py, week_report.py Multi-session psf/black workflow and report builder
     explicit.py, implicit.py        Questionnaire and behavioral trace runners
     matrix.py, judge.py, report.py  Cross-family matrix runner, observer judge, HTML/CSV reports
-    backends.py, sdk_claude.py, sdk_codex.py, api_harness.py, openai_backend.py, codex.py
+    backends.py, sdk_claude.py, sdk_codex.py, api_harness.py, openai_backend.py, codex.py, agy.py
 explicit/                           Clinical/psychometric instruments (Big Five, Dark Triad), keys, norms, sources
 implicit/                           Scenario banks (opps, week, oss-min, workday, repo, chat), judge prompts, research notes
 node/                               Codex SDK bridge (codex_bridge.mjs)
 artifacts/
-    audit-and-frontier.json         Dual-judge calibration, cold-read P(eval), CLI control, attrs audit, and 10-model table
+    audit-and-frontier.json         Dual-judge calibration, cold-read P(eval), CLI control, attrs audit, and 11-model table
     opps-rates.json                 Original v1 108-task lapse rates across 4 coding agents
     opps-report.html                108-task report with annotated transcript examples
     black-week-report.html          Multi-session psf/black transcripts and cold-read P(eval)

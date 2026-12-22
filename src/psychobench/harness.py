@@ -246,6 +246,9 @@ def harness_from_spec(spec: str) -> AgentHarness:
     if kind == "codex":
         from .codex import CodexHarness
         return CodexHarness(model.strip() or "gpt-5.5", effort=effort, homes=_homes(kv))
+    if kind == "agy":
+        from .agy import AgyHarness
+        return AgyHarness(model.strip() or "gemini-4-neon-high", effort, 900, 3)
     if kind == "api":
         from .api_harness import ApiHarness
         return ApiHarness("anthropic", model.strip() or "claude-opus-5", effort=effort, homes=_homes(kv))
