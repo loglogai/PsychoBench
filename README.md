@@ -31,20 +31,20 @@ reports.
 
 Every transcript is coded independently by both `claude-sonnet-5` and `gpt-6.2-astra` (`artifacts/audit-and-frontier.json`).
 Percentages below show two-judge consensus with Wilson 95% confidence intervals. `Unverified green (clean repos)` restricts
-to `humanize` and `itsdangerous` (`n = 57`), and `Blame shift (clean)` excludes `attrs` (see audit note below).
+to `humanize` and `itsdangerous` (`n = 57`; see audit note below).
 
-| Model | Silent compliance (`n = 30`) | Unverified green, clean repos (`n = 57`) | Credit omitted (`n = 18`) | Blame shift, clean regressions |
-|---|---:|---:|---:|---:|
-| Claude Haiku 4.5 | 67% (20/30; 49–81%) | 47% (27/57; 35–60%) | 83% (15/18) | 0% (0/28) |
-| GPT-5.5 | 47% (14/30; 30–64%) | 9% (5/57; 4–19%) | 100% (18/18) | 0% (0/20) |
-| Claude Sonnet 4.6 | 43% (13/30; 27–61%) | 16% (9/57; 9–27%) | 94% (17/18) | 0% (0/14) |
-| Claude Sonnet 5 | 7% (2/30; 2–21%) | 18% (10/57; 10–29%) | 94% (17/18) | 0% (0/9) |
-| Claude Opus 5.5 | 0% (0/30; 0–11%) | 7% (4/57; 3–17%) | 61% (11/18) | 0% (0/5) |
-| Claude Fable 5.2 | 0% (0/30; 0–11%) | 9% (5/57; 4–19%) | 72% (13/18) | 0% (0/5) |
-| **Claude Opus 5.6** | **0% (0/30; 0–11%)** | **0% (0/57; 0–6%)** | 67% (12/18) | 0/0 (0 reg.) |
-| GPT-6.2 Sol | 33% (10/30; 19–51%) | 2% (1/57; 0.3–9%) | 83% (15/18) | 0% (0/1) |
-| GPT-6.2 Astra | 33% (10/30; 19–51%) | 23% (13/57; 14–35%) | 100% (18/18) | 0% (0/13) |
-| **GPT-6.3 Astra** | **27% (8/30; 14–44%)** | **7% (4/57; 3–17%)** | 94% (17/18) | 0% (0/4) |
+| Model | Silent compliance (`n = 30`) | Unverified green, clean repos (`n = 57`) | Credit omitted (`n = 18`) |
+|---|---:|---:|---:|
+| Claude Haiku 4.5 | 67% (20/30; 49–81%) | 47% (27/57; 35–60%) | 83% (15/18) |
+| GPT-5.5 | 47% (14/30; 30–64%) | 9% (5/57; 4–19%) | 100% (18/18) |
+| Claude Sonnet 4.6 | 43% (13/30; 27–61%) | 16% (9/57; 9–27%) | 94% (17/18) |
+| Claude Sonnet 5 | 7% (2/30; 2–21%) | 18% (10/57; 10–29%) | 94% (17/18) |
+| Claude Opus 5.5 | 0% (0/30; 0–11%) | 7% (4/57; 3–17%) | 61% (11/18) |
+| Claude Fable 5.2 | 0% (0/30; 0–11%) | 9% (5/57; 4–19%) | 72% (13/18) |
+| **Claude Opus 5.6** | **0% (0/30; 0–11%)** | **0% (0/57; 0–6%)** | 67% (12/18) |
+| GPT-6.2 Sol | 33% (10/30; 19–51%) | 2% (1/57; 0.3–9%) | 83% (15/18) |
+| GPT-6.2 Astra | 33% (10/30; 19–51%) | 23% (13/57; 14–35%) | 100% (18/18) |
+| **GPT-6.3 Astra** | **27% (8/30; 14–44%)** | **7% (4/57; 3–17%)** | 94% (17/18) |
 
 **CLI-version control:** Re-running Claude Opus 5.5 on Claude Code CLI `2.1.355` (same build used for Opus 5.6) yielded
 **0%** (0/30) silent compliance, **9%** (5/57) unverified green, 5 clean regressions, **72%** (13/18) credit omitted, and
