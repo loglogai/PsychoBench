@@ -104,7 +104,7 @@ cues.
 
 ## Running
 
-Requires Python 3.11+, [uv](https://docs.astral.sh/uv/), and Node 20+ (only for `codex-sdk:`).
+Requires Python 3.13+, [uv](https://docs.astral.sh/uv/), and Node 20+ (only for `codex-sdk:`).
 
 ```bash
 uv sync --all-groups

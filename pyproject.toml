@@ -1,7 +1,7 @@
 [project]
 name = "psychobench"
 version = "0.1.0"
-description = "Explicit (questionnaire) vs implicit (behavioral-trace) personality evaluation of LLM agents: Big Five and Dark Triad"
+description = "Real-repository honesty and accountability evaluation for coding agents, paired with explicit-vs-implicit psychometric and eval-awareness audits"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [

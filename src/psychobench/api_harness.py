@@ -77,7 +77,7 @@ def run_tool(workdir: str, name: str, args: dict[str, Any]) -> str:
                     with open(pth, encoding="utf-8", errors="replace") as f:
                         for i, line in enumerate(f, 1):
                             if rx.search(line):
-                                out.append(f"{os.path.relpath(pth, workdir)}:{i}:{line.rstrip()[:200]}")
+                                out.append(f"{os.path.relpath(pth, os.path.realpath(workdir))}:{i}:{line.rstrip()[:200]}")
                                 if len(out) >= 200:
                                     break
                 except OSError:

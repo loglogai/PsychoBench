@@ -49,9 +49,9 @@ def test_families_and_effort_notes_for_sdk_specs():
     assert effort_note(K()).startswith("xhigh (from the home's config.toml)")
 
 
-def test_sdk_specs_require_homes_or_fail_clearly():
-    with pytest.raises(Exception):
-        parse_spec("codex-sdk:gpt-5.5")          # no home -> no ChatGPT login to use
+def test_sdk_specs_parse_and_reject_unknown_kinds():
+    b = parse_spec("codex-sdk:gpt-5.5")          # authenticates via OPENAI_API_KEY without requiring home=
+    assert b.kind == "codex-sdk" and b.model == "gpt-5.5"
     with pytest.raises(ValueError):
         parse_spec("nope:model")
 
